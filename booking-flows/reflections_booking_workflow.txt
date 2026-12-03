@@ -1,0 +1,544 @@
+WORKFLOW ĐẶT BÀN - REFLECTIONS RESTAURANT (CARAVELLE SAIGON) TRÊN TABLECHECK
+
+Tài liệu này mô tả đầy đủ luồng đặt bàn để agent khác dựng workflow.
+Mọi bước, nút bấm, nhãn và thông báo lỗi đều đã được quan sát trực tiếp trên website ngày 03/12/2026,
+trừ các nhánh sau khi bấm "Confirm booking" (ghi chú "CHƯA KIỂM CHỨNG").
+
+
+====================================================================
+PHẦN 1. THÔNG TIN CHUNG
+====================================================================
+
+Nhà hàng: Reflections Restaurant, khách sạn Caravelle Saigon
+Địa chỉ: 19-23 Công trường Lam Sơn, Quận 1, TP.HCM
+Liên hệ nhà hàng (dùng khi chuyển cho khách): (028) 3823 4999, culinary@caravellehotel.com
+Hệ thống đặt bàn: TableCheck
+Trang bắt đầu: https://www.tablecheck.com/en/reflections-restaurant/reserve/landing
+  (dùng bản tiếng Anh để nhãn nút cố định)
+Trả trước, đặt cọc: không có
+Chọn menu: không có
+Câu hỏi bắt buộc của nhà hàng: không có
+Đăng nhập: không bắt buộc. Có nút Facebook và Google nhưng không được dùng.
+Captcha: không thấy trong lần dò. Nếu xuất hiện thì chuyển cho khách.
+Thời gian giữ bàn: 5 phút kể từ khi vào trang điền thông tin.
+
+Ba bên tham gia:
+  KH  = Khách hàng
+  AG  = AI Agent điều khiển trình duyệt (Browser Use)
+  WEB = Website TableCheck và nhà hàng Reflections
+
+
+====================================================================
+PHẦN 2. THÔNG TIN CẦN LẤY TỪ KHÁCH
+====================================================================
+
+Bắt buộc:
+  - Ngày đặt (từ hôm nay đến 30 ngày tới)
+  - Giờ đặt (trưa 11:00 đến 13:00, hoặc tối 17:30 đến 21:00, cách nhau 15 phút)
+  - Số người lớn (ít nhất 1)
+  - Tên (vd. An)
+  - Họ và tên đệm (vd. Nguyễn Văn)
+  - Email (phải có tên miền đầy đủ)
+  - Số điện thoại di động Việt Nam
+
+Không bắt buộc (mặc định 0 hoặc để trống):
+  - Số người cao tuổi (từ 70 tuổi)
+  - Số trẻ em (7 đến 12 tuổi)
+  - Số em bé (6 tuổi trở xuống)
+  - Mục đích bữa ăn (sinh nhật, công việc...)
+  - Yêu cầu đặc biệt (dị ứng, chỗ ngồi mong muốn...)
+
+Tổng khách = người lớn + người cao tuổi + trẻ em + em bé.
+
+
+====================================================================
+PHẦN 3. QUY TẮC KIỂM TRA THÔNG TIN (agent làm trước khi mở website)
+====================================================================
+
+Quy tắc 1. Phải có ít nhất 1 người lớn.
+  Sai (0 người lớn): hỏi lại khách.
+
+Quy tắc 2. Tổng khách không quá 10.
+  Từ 11 đến 15 khách: website cho chọn nhưng luôn báo hết chỗ, nên chuyển khách liên hệ nhà hàng.
+  Trên 15 khách: website không cho chọn, chuyển khách liên hệ nhà hàng.
+
+Quy tắc 3. Ngày nằm trong khoảng hôm nay đến 30 ngày tới.
+  Sai (ngày đã qua, quá 30 ngày): hỏi lại khách.
+
+Quy tắc 4. Giờ nằm trong ca và đúng bước 15 phút.
+  Đúng: 11:00, 12:45, 17:30, 19:00, 21:00.
+  Sai: 15:00, 22:00, 19:10. Hỏi lại khách, không tự làm tròn.
+
+Quy tắc 5. Email có tên miền đầy đủ.
+  Đúng: a@b.co, nguyen.van.a+1@gmail.com.
+  Sai: test@gmail, a@b, abc@. Hỏi lại khách.
+
+Quy tắc 6. Số điện thoại là số di động Việt Nam.
+  Đúng: 0912345678, 912345678, +84912345678.
+  Sai: 0283823499 (số máy bàn), 091234567 (thiếu số), 09abc (có chữ). Hỏi lại khách.
+  Trước khi điền: bỏ khoảng trắng, dấu chấm, dấu gạch ngang.
+  Ô số điện thoại trên web không chặn chữ và không giới hạn độ dài nên agent phải tự kiểm tra.
+
+Quy tắc 7. Không có yêu cầu phòng riêng, sự kiện, hay chỗ ngồi bắt buộc cụ thể.
+  Nếu có: chuyển khách liên hệ nhà hàng.
+
+
+====================================================================
+PHẦN 4. LUỒNG CHI TIẾT TỪNG BƯỚC
+====================================================================
+
+Mỗi bước có mã. Chữ cái đầu cho biết ai làm: C = khách hàng, A = agent, W = website.
+Bước bắt đầu bằng D là bước rẽ nhánh. Bước E là kết thúc.
+
+--------------------------------------------------------------------
+GIAI ĐOẠN 1. NHẬN VÀ KIỂM TRA YÊU CẦU
+--------------------------------------------------------------------
+
+C1 (Khách hàng) Yêu cầu đặt bàn: ngày, giờ, số khách theo từng nhóm, họ, tên, email,
+   số di động, mục đích và yêu cầu đặc biệt nếu có.
+   Tiếp theo: A1.
+
+A1 (Agent) Kiểm tra thông tin theo 7 quy tắc ở Phần 3.
+   Tiếp theo: D1.
+
+D1 (Agent) Thông tin đủ và hợp lệ?
+   - Thiếu hoặc sai: sang C2.
+   - Hợp lệ: sang D2.
+
+C2 (Khách hàng) Bổ sung thông tin hoặc chọn lịch khác.
+   Tiếp theo: quay lại A1.
+
+D2 (Agent) Có cần liên hệ riêng không (trên 10 khách, phòng riêng, sự kiện)?
+   - Cần liên hệ riêng: sang C3.
+   - Đặt qua website được: sang A2.
+
+C3 (Khách hàng) Liên hệ trực tiếp nhà hàng: (028) 3823 4999 hoặc culinary@caravellehotel.com.
+   Tiếp theo: E1 (kết thúc).
+
+--------------------------------------------------------------------
+GIAI ĐOẠN 2. MỞ TRANG ĐẶT BÀN
+--------------------------------------------------------------------
+
+A2 (Agent) Mở trang đặt bàn Reflections bản tiếng Anh:
+   https://www.tablecheck.com/en/reflections-restaurant/reserve/landing
+   Tiếp theo: W1.
+
+W1 (Website) Tự chuyển sang trang lời chào của nhà hàng.
+   Trang có đoạn "Dear Value Guest, Thank you for choosing our brand..."
+   và một nút "Confirm and continue".
+   Tiếp theo: DW1.
+
+DW1 (Website) Trang tải được bình thường không?
+   - Lỗi tải, captcha, hàng đợi, trang báo "Not Accepting Reservations": sang A3.
+   - Tải được: sang A4.
+
+A3 (Agent) Thử tải lại tối đa 3 lần, lần sau chờ lâu hơn lần trước (vd. 2 giây, 5 giây, 10 giây).
+   - Tải lại được: sang A4.
+   - Vẫn lỗi sau 3 lần: gửi khách đường link và ảnh chụp màn hình, sang C4.
+   Không tự giải captcha.
+
+C4 (Khách hàng) Tự đặt trên website hoặc gọi nhà hàng.
+   Tiếp theo: E2 (kết thúc).
+
+A4 (Agent) Đọc lời chào, bấm nút "Confirm and continue" để sang trang chọn lịch.
+   Gợi ý tìm nút: data-testid = "Footer Button".
+   Trang chọn lịch có các ô: tên nhà hàng, "2 Guests", ngày hôm nay (vd. "Thu Dec 3"),
+   "Select a time", và nút "Find availability".
+   Tiếp theo: DW2.
+
+DW2 (Website) Trong phiên có lượt đặt dở không?
+   Dấu hiệu: thay vì trang chọn lịch, website tự mở thẳng trang điền thông tin,
+   có dòng "We're holding this table for ... minutes".
+   - Có lượt đặt dở: sang W2.
+   - Không: sang A6.
+
+W2 (Website) Tự mở lại trang điền thông tin của lượt đặt trước.
+   Tiếp theo: A5.
+
+A5 (Agent) Đối chiếu ngày, giờ, số khách trên trang với yêu cầu của khách.
+   - Khớp: đi thẳng sang A12 (điền form).
+   - Không khớp: bấm nút quay lại ở góc trên bên trái (lịch đã chọn được giữ nguyên), sang A6.
+
+--------------------------------------------------------------------
+GIAI ĐOẠN 3. CHỌN SỐ KHÁCH, NGÀY, GIỜ
+--------------------------------------------------------------------
+
+A6 (Agent) Chọn số khách.
+   1. Bấm ô số khách (mặc định ghi "2 Guests").
+      Gợi ý tìm: data-testid = "Landing Pax Panel Opener Button".
+   2. Bảng "Guests" mở ra, có 4 ô chọn theo thứ tự:
+        Adults
+        Seniors (70 and above)
+        Children (Age 7-12)
+        Babies (6 and under)
+      Gợi ý tìm: 4 ô data-testid = "Counter Select" trong "Party Panel".
+   3. Đặt Seniors, Children, Babies về 0 trước.
+   4. Chọn số Adults.
+   5. Chọn lại Seniors, Children, Babies theo yêu cầu.
+   6. Bấm "Confirm".
+   7. Kiểm tra ô số khách hiển thị đúng tổng (vd. "4 Guests").
+   Lưu ý: số lớn nhất của mỗi ô bằng 15 trừ tổng các ô còn lại. Khi tổng đạt 15, các ô khác
+   bị khoá. Ô Adults không có lựa chọn 0. Vì vậy phải đưa các ô phụ về 0 trước.
+   Tiếp theo: A7.
+
+A7 (Agent) Chọn ngày.
+   1. Bấm ô ngày. Gợi ý tìm: data-testid = "Landing Date Panel Opener Button".
+   2. Lịch tháng hiện ra (dòng "Select a date", vd. "Dec 2026").
+      Cần tháng sau thì bấm nút sang tháng (data-testid = "Calendar Next Month Button").
+   3. Bấm đúng số ngày (data-testid = "day").
+   4. Kiểm tra ô ngày hiển thị đúng (vd. "Thu Dec 10").
+   Tiếp theo: D3.
+
+D3 (Agent) Ngày khách muốn có chọn được không?
+   Không chọn được khi: ngày đã qua (ô mờ, không bấm được), ngày ngoài khoảng 30 ngày,
+   ngày nhà hàng đóng cửa.
+   - Ngày đóng hoặc ngoài 30 ngày: báo khách lý do và đề xuất ngày gần nhất còn mở, sang C5.
+   - Ngày còn mở: sang A8.
+
+C5 (Khách hàng) Chọn ngày khác hoặc dừng.
+   - Chọn ngày khác: quay lại A7.
+   - Dừng: E3 (kết thúc).
+
+A8 (Agent) Chọn giờ.
+   1. Bấm ô "Select a time". Gợi ý tìm: data-testid = "Landing Time Panel Opener Button".
+   2. Danh sách giờ hiện ra, chia 2 nhóm:
+        Lunch: 11:00 AM đến 1:00 PM
+        Dinner: 5:30 PM đến 9:00 PM
+      Cách nhau 15 phút. Gợi ý tìm: data-testid = "Landing Time Button".
+   3. Bấm đúng giờ, ghi theo kiểu 12 giờ (vd. 19:00 là "7:00 PM", 12:00 là "12:00 PM").
+   4. Kiểm tra ô giờ không còn chữ "Select a time" mà hiện giờ đã chọn.
+   Lưu ý: nếu đặt cho hôm nay, chỉ còn các giờ cách hiện tại khoảng 2,5 tiếng
+   (vd. lúc 17:30 chỉ còn 8:00 PM đến 9:00 PM).
+   Tiếp theo: D4.
+
+D4 (Agent) Có đúng giờ khách muốn trong danh sách không?
+   - Không có: đưa khách các giờ gần nhất, sang C6. Không tự làm tròn giờ.
+   - Có: sang A9.
+
+C6 (Khách hàng) Chọn giờ gần nhất được đề xuất hoặc dừng.
+   - Chọn giờ khác: quay lại A8.
+   - Dừng: E3 (kết thúc).
+
+--------------------------------------------------------------------
+GIAI ĐOẠN 4. TÌM BÀN
+--------------------------------------------------------------------
+
+A9 (Agent) Kiểm tra ô giờ đã có giá trị, rồi bấm "Find availability".
+   Gợi ý tìm: data-testid = "Landing Find A Table Button".
+   Bắt buộc kiểm tra trước: nếu chưa chọn giờ, nút này không làm gì cả và không báo lỗi.
+   Tiếp theo: W3.
+
+W3 (Website) Kiểm tra tình trạng bàn.
+   Tiếp theo: DW3.
+
+DW3 (Website) Còn bàn đúng ngày giờ đã chọn không?
+   - Còn bàn: website mở trang điền thông tin, sang W4.
+   - Hết bàn: website mở trang có dòng
+     "There is no availability for your chosen time, view alternative options below."
+     sang A10.
+   Lưu ý: giờ hiện ra ở bước A8 không bảo đảm còn bàn. Kết quả ở bước này mới là quyết định.
+
+A10 (Agent) Báo khách hết bàn và liệt kê lịch thay thế mà website đưa ra. Các phần có thể có:
+   - "Other dates with availability": mỗi dòng là một ngày kèm các ô giờ còn chỗ.
+   - "Other venues with availability": vd. "Nineteen Buffet Restaurant 5:30 PM".
+     Đây là NHÀ HÀNG KHÁC trong cùng khách sạn, có lời chào và chính sách giá riêng.
+     Phải nói rõ cho khách.
+   - "Show dates after ...": bấm để xem thêm khoảng một tháng nữa.
+   - "No other availability found between ... to ...": không có lựa chọn nào.
+   Tiếp theo: C7.
+
+C7 (Khách hàng) Quyết định đổi lịch hoặc dừng.
+   Tiếp theo: DC1.
+
+DC1 (Khách hàng) Khách chọn gì?
+   - Dừng (hoặc không còn lựa chọn): E3 (kết thúc), gợi ý gọi nhà hàng.
+   - Đổi lịch: sang A11.
+
+A11 (Agent) Bấm vào ô giờ của ngày khách đã chọn trên trang hết bàn.
+   Gợi ý tìm: data-testid = "Time Grid Cell" trong dòng "Available Time Slot Row".
+   Chỉ bấm vào Nineteen Buffet khi khách đã đồng ý rõ ràng.
+   Tiếp theo: W4.
+
+W4 (Website) Giữ bàn 5 phút và mở trang điền thông tin "Complete Your Booking".
+   Có dòng "We're holding this table for 05:00 minutes" đếm ngược.
+   Agent ghi lại thời điểm bắt đầu giữ bàn.
+   Tiếp theo: A12.
+
+--------------------------------------------------------------------
+GIAI ĐOẠN 5. ĐIỀN THÔNG TIN
+--------------------------------------------------------------------
+
+A12 (Agent) Điền form bằng tay. Không bấm nút "Facebook" hoặc "Google": bấm Google sẽ chuyển
+   cả trang sang trang đăng nhập Google, cần mật khẩu của khách. Lỡ bấm thì quay lại trang trước.
+
+   Cách điền từng ô:
+
+   Ô "First name" (bắt buộc)
+     Điền: tên của khách. Có dấu được.
+     Ví dụ: An
+     Gợi ý tìm: name = firstName
+
+   Ô "Last name" (bắt buộc)
+     Điền: họ và tên đệm.
+     Ví dụ: Nguyễn Văn
+     Gợi ý tìm: name = lastName
+
+   Ô "Email" (bắt buộc)
+     Điền: email của khách.
+     Ví dụ: an.nguyen@gmail.com
+     Gợi ý tìm: name = email
+
+   Ô "Phone number", phần quốc gia (bắt buộc)
+     Để nguyên mặc định "Vietnam (+84)".
+
+   Ô "Phone number", phần số (bắt buộc)
+     Điền: số di động đã bỏ khoảng trắng.
+     Ví dụ: 0912345678
+     Gợi ý tìm: name = phone
+
+   Ô "Purpose of visit" (không bắt buộc)
+     Mặc định "Please select". Chỉ chọn nếu khách có nói mục đích.
+     Bấm vào ô, gõ để tìm, rồi chọn. Có 35 lựa chọn, những cái đã thấy:
+       Birthday, Birthday (self), Birthday (friend), Birthday (couple), Birthday (spouse),
+       Birthday (family), Friends / Group, Women's Group, Welcome / Farewell (friends),
+       Holiday party (friends), Alumni / Reunion, Wedding Reception, Travel / Tourism,
+       Business, Team drinks / Meal, Welcome / Farewell (business), Holiday party (business)...
+     Không khớp lựa chọn nào thì để trống và ghi mục đích vào Special Requests.
+
+   Ô "Special Requests" (không bắt buộc)
+     Điền: yêu cầu đặc biệt nếu có.
+     Ví dụ: Dị ứng hải sản, xin bàn gần cửa sổ
+     Gợi ý tìm: name = customerRequest
+
+   Ô tick "Receive offers from Reflections Restaurant and group venues" (không bắt buộc)
+     Để trống, không tick, trừ khi khách yêu cầu.
+
+   Sau khi điền, đối chiếu phần "Reservation Details" trên trang
+   (vd. "Reflections Restaurant, 2 Guests, Dec 10, 2026, 7:00 PM") với yêu cầu của khách.
+
+   Muốn đổi ngày, giờ, số khách từ trang này: bấm "Edit" ở phần Reservation Details, hoặc bấm
+   nút quay lại ở góc trên. Trang chọn lịch giữ nguyên lựa chọn cũ, các ô đã điền cũng được giữ.
+   Tiếp theo: A13.
+
+A13 (Agent) Gửi khách bản tóm tắt (mẫu ở Phần 5, mẫu 1).
+   Tiếp theo: C8.
+
+C8 (Khách hàng) Kiểm tra bản tóm tắt.
+   Tiếp theo: DC2.
+
+DC2 (Khách hàng) Khách trả lời gì?
+   - Huỷ: agent bấm quay lại, không gửi. E4 (kết thúc).
+   - Cần sửa ngày, giờ hoặc số khách: quay lại A6.
+   - Cần sửa thông tin liên hệ (tên, email, số điện thoại, yêu cầu): quay lại A12.
+   - Đồng ý: sang D5.
+
+D5 (Agent) Tính từ lúc bắt đầu giữ bàn, đã quá 4 phút chưa?
+   - Đã quá 4 phút: quay lại trang chọn lịch (lịch được giữ nguyên), bấm "Find availability"
+     lại để giữ bàn mới, tức là quay lại A9. Sau khi có bàn mới, kiểm tra form vẫn còn
+     dữ liệu rồi mới gửi.
+   - Còn trong thời gian giữ: sang A14.
+   Ghi chú: khi đồng hồ về 0, trang không tự đá ra ngoài. Dòng chữ đổi thành
+   "You can try to complete your booking, but it may no longer be available."
+   và nút "Confirm booking" vẫn bấm được. Không nên gửi trong trạng thái này.
+
+--------------------------------------------------------------------
+GIAI ĐOẠN 6. GỬI ĐẶT BÀN VÀ XỬ LÝ KẾT QUẢ
+--------------------------------------------------------------------
+
+A14 (Agent) Bấm "Confirm booking" đúng một lần rồi chờ trang chuyển.
+   Gợi ý tìm: data-testid = "Footer Button".
+   Tiếp theo: W5.
+
+W5 (Website) Tiếp nhận yêu cầu.
+   Tiếp theo: DW4.
+
+DW4 (Website) Form hợp lệ không?
+   Website kiểm tra ngay trên trang, không chuyển trang nếu có lỗi. Chữ đỏ hiện dưới ô.
+   - Thông tin sai: sang A15.
+   - Hợp lệ: sang DW5.
+
+A15 (Agent) Đọc lỗi màu đỏ dưới ô và hỏi lại khách:
+   "First name is required"      thiếu tên            hỏi: Tên của anh/chị là gì?
+   "Last name is required"       thiếu họ             hỏi: Họ và tên đệm?
+   "Email is required"           thiếu email          hỏi: Email nhận xác nhận?
+   "Email address is invalid"    email sai định dạng  hỏi: Email đầy đủ, vd. ...@gmail.com?
+   "Phone number is required"    thiếu số điện thoại  hỏi: Số di động?
+   "Phone number is invalid"     số sai hoặc máy bàn  hỏi: Số di động 10 số?
+   Tiếp theo: C9.
+
+C9 (Khách hàng) Cung cấp lại thông tin đúng.
+   Tiếp theo: quay lại A12 để điền lại. Lưu ý đồng hồ giữ bàn vẫn đang chạy.
+
+DW5 (Website) Bàn còn giữ được không? (CHƯA KIỂM CHỨNG)
+   - Bàn vừa bị người khác lấy hoặc đã hết thời gian giữ: sang A16.
+   - Đặt được: sang DW6.
+
+A16 (Agent) Báo khách bàn vừa hết hoặc hết thời gian giữ, tìm lại lịch.
+   Tiếp theo: quay lại A9.
+
+DW6 (Website) Có xuất hiện captcha, mã xác minh SMS hoặc email, lỗi lạ, hay mất mạng giữa chừng không?
+   (CHƯA KIỂM CHỨNG)
+   - Có: sang A17.
+   - Thành công: sang W6.
+
+A17 (Agent) Không bấm lại (có thể bị đặt 2 lần). Gửi khách đường link, ảnh chụp màn hình
+   và thông tin đã nhập (mẫu ở Phần 5, mẫu 3). Nhờ khách kiểm tra email xem đã có xác nhận chưa.
+   Tiếp theo: C10.
+
+C10 (Khách hàng) Tự hoàn tất trên website, kiểm tra email, hoặc gọi nhà hàng.
+   Tiếp theo: E5 (kết thúc).
+
+W6 (Website) Hiện trang xác nhận có mã đặt chỗ và gửi email xác nhận cho khách. (CHƯA KIỂM CHỨNG)
+   Tiếp theo: A18.
+
+A18 (Agent) Ghi lại mã đặt chỗ, báo kết quả cho khách kèm địa chỉ nhà hàng
+   (mẫu ở Phần 5, mẫu 4).
+   Tiếp theo: C11.
+
+C11 (Khách hàng) Nhận xác nhận, đối chiếu ngày, giờ và số khách.
+   Tiếp theo: E6 (kết thúc thành công).
+
+
+Các điểm kết thúc:
+   E1  Khách tự liên hệ nhà hàng (trên 10 khách, phòng riêng, sự kiện)
+   E2  Website lỗi, chuyển cho khách
+   E3  Khách dừng (không có ngày, giờ, hoặc lịch thay thế phù hợp)
+   E4  Khách huỷ ở bước xác nhận
+   E5  Gặp captcha, mã xác minh, lỗi lạ, mất mạng, chuyển cho khách
+   E6  Đặt bàn thành công
+
+
+====================================================================
+PHẦN 5. MẪU TIN NHẮN AGENT GỬI KHÁCH
+====================================================================
+
+Mẫu 1. Tóm tắt trước khi gửi (bước A13)
+
+   Mình chuẩn bị đặt bàn như sau, anh/chị kiểm tra giúp:
+   - Nhà hàng: Reflections Restaurant, Caravelle Saigon (19-23 Công trường Lam Sơn, Q.1)
+   - Ngày giờ: [thứ], [ngày/tháng/năm] lúc [giờ:phút]
+   - Số khách: [x] người lớn, [x] người cao tuổi, [x] trẻ em, [x] em bé (tổng [x])
+   - Họ tên: [họ và tên đệm] [tên]
+   - Email: [email]
+   - Điện thoại: [số]
+   - Mục đích: [mục đích hoặc "không"]
+   - Yêu cầu đặc biệt: [yêu cầu hoặc "không"]
+   Không cần đặt cọc. Trả lời "Đồng ý" để mình gửi, hoặc cho mình biết cần sửa gì.
+   Bàn đang được giữ khoảng [phút:giây] nữa.
+
+Mẫu 2. Hết bàn (bước A10)
+
+   Lúc [giờ] ngày [ngày/tháng] đã hết bàn cho [x] khách. Các lựa chọn còn trống:
+   1. [ngày]: [giờ 1], [giờ 2], ...
+   2. ...
+   (Nếu có) Nhà hàng KHÁC cùng khách sạn: Nineteen Buffet, [giờ].
+   Anh/chị muốn chọn lịch nào, hay dừng lại?
+
+Mẫu 3. Chuyển cho khách (bước A3, A17, C3)
+
+   Mình không thể hoàn tất đặt bàn tự động vì: [lý do].
+   - Trang đang mở: [link]
+   - Ảnh chụp màn hình: [ảnh]
+   - Thông tin đã nhập: [tóm tắt]
+   Anh/chị có thể tự hoàn tất trên trang này hoặc gọi nhà hàng:
+   (028) 3823 4999, culinary@caravellehotel.com.
+
+Mẫu 4. Thành công (bước A18)
+
+   Đặt bàn thành công!
+   - Mã đặt chỗ: [mã]
+   - Reflections Restaurant, Caravelle Saigon, 19-23 Công trường Lam Sơn, Q.1
+   - [thứ], [ngày/tháng/năm] lúc [giờ:phút], [x] khách
+   Email xác nhận đã gửi tới [email]. Muốn đổi hoặc huỷ, dùng đường link trong email đó.
+
+
+====================================================================
+PHẦN 6. QUY TẮC AN TOÀN CHO AGENT
+====================================================================
+
+1. Không bao giờ bấm "Confirm booking" khi khách chưa trả lời "Đồng ý". Mỗi lần bấm là tạo
+   một đặt bàn thật ở nhà hàng.
+2. Chỉ bấm "Confirm booking" một lần. Lỗi mạng hoặc trang treo thì không bấm lại, chuyển sang A17.
+3. Không đăng nhập Facebook, Google, không tạo tài khoản TableCheck.
+4. Không tự giải captcha, không nhập mã xác minh thay khách.
+5. Không tự chọn lịch thay thế, không tự làm tròn giờ. Mọi thay đổi lịch do khách quyết định.
+6. Không chọn nhà hàng khác (Nineteen Buffet) trừ khi khách đồng ý rõ ràng sau khi được báo
+   đó là nhà hàng khác.
+7. Không tick ô nhận ưu đãi nếu khách không yêu cầu.
+8. Tải trang lỗi thì thử lại tối đa 3 lần, lần sau chờ lâu hơn lần trước.
+9. Mỗi lần chuyển cho khách đều gửi kèm: lý do, link trang hiện tại, ảnh chụp màn hình,
+   thông tin đã nhập, và số điện thoại nhà hàng.
+
+
+====================================================================
+PHẦN 7. DANH SÁCH CHUYỂN BƯỚC (đủ mọi đường đi)
+====================================================================
+
+Bắt đầu -> C1
+C1 -> A1
+A1 -> D1
+D1, thiếu hoặc sai -> C2
+C2 -> A1
+D1, hợp lệ -> D2
+D2, trên 10 khách hoặc cần phòng riêng -> C3
+C3 -> E1
+D2, đặt qua website -> A2
+A2 -> W1
+W1 -> DW1
+DW1, lỗi tải, captcha, hàng đợi -> A3
+A3, tải lại được -> A4
+A3, hết 3 lần vẫn lỗi -> C4
+C4 -> E2
+DW1, tải được -> A4
+A4 -> DW2
+DW2, có lượt đặt dở -> W2
+W2 -> A5
+A5, khớp yêu cầu -> A12
+A5, không khớp (đã bấm quay lại) -> A6
+DW2, không -> A6
+A6 -> A7
+A7 -> D3
+D3, ngày đóng hoặc ngoài 30 ngày -> C5
+C5, chọn ngày khác -> A7
+C5, dừng -> E3
+D3, ngày còn mở -> A8
+A8 -> D4
+D4, không có giờ khách muốn -> C6
+C6, chọn giờ khác -> A8
+C6, dừng -> E3
+D4, có giờ phù hợp -> A9
+A9 -> W3
+W3 -> DW3
+DW3, hết bàn -> A10
+A10 -> C7
+C7 -> DC1
+DC1, dừng -> E3
+DC1, đổi lịch -> A11
+A11 -> W4
+DW3, còn bàn -> W4
+W4 -> A12
+A12 -> A13
+A13 -> C8
+C8 -> DC2
+DC2, huỷ -> E4
+DC2, cần sửa ngày, giờ, số khách -> A6
+DC2, cần sửa thông tin liên hệ -> A12
+DC2, đồng ý -> D5
+D5, quá 4 phút -> A9
+D5, còn trong thời gian giữ -> A14
+A14 -> W5
+W5 -> DW4
+DW4, thông tin sai -> A15
+A15 -> C9
+C9 -> A12
+DW4, hợp lệ -> DW5
+DW5, bàn vừa hết (chưa kiểm chứng) -> A16
+A16 -> A9
+DW5, đặt được -> DW6
+DW6, captcha, mã xác minh, mất mạng (chưa kiểm chứng) -> A17
+A17 -> C10
+C10 -> E5
+DW6, thành công (chưa kiểm chứng) -> W6
+W6 -> A18
+A18 -> C11
+C11 -> E6
