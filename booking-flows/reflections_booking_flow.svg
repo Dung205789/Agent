@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="2839" viewBox="0 0 1860 2839" font-family="Inter, Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="a-happy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e8e3e"/></marker><marker id="a-edge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e37400"/></marker><marker id="a-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c5221f"/></marker><marker id="a-unver" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/></marker><marker id="a-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a73e8"/></marker></defs>
+<rect width="1860" height="2839" fill="#ffffff"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#202124">Đặc tả luồng đặt bàn — Reflections Restaurant (Caravelle Saigon) · TableCheck</text>
+<text x="30" y="74" font-size="14" fill="#5f6368">Dò thực tế ngày 03/12/2026 bằng trình duyệt headless. Mọi nhánh đều đã quan sát trực tiếp, trừ ô xám nét đứt (cần một lần submit thật mới xác minh được).</text>
+<rect x="30" y="100" width="22" height="16" rx="3" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2" />
+<text x="60" y="113" font-size="13" fill="#202124">HAPPY</text>
+<rect x="280" y="100" width="22" height="16" rx="3" fill="#fff4e5" stroke="#e37400" stroke-width="2" />
+<text x="310" y="113" font-size="13" fill="#202124">EDGE · agent tự xử lý</text>
+<rect x="530" y="100" width="22" height="16" rx="3" fill="#fde7e9" stroke="#c5221f" stroke-width="2" />
+<text x="560" y="113" font-size="13" fill="#202124">HANDOFF → NGƯỜI DÙNG</text>
+<rect x="780" y="100" width="22" height="16" rx="3" fill="#f1f3f4" stroke="#5f6368" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="810" y="113" font-size="13" fill="#202124">CHƯA XÁC MINH</text>
+<text x="1040" y="113" font-size="13" fill="#5f6368">Cột trái: lỗi agent tự sửa · Giữa: luồng chính · Phải: hết chỗ / handoff / chưa xác minh</text>
+<path d="M930.0,322 L930.0,377.5 L930.0,377.5 L930.0,433" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="360.5" width="84.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="373.5" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">input hợp lệ</text>
+<path d="M670,230 L605.0,230 L605.0,230 L540,230" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="575.2" y="211" width="59.6" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="605.0" y="224" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">kiểm tra</text>
+<path d="M1190,230 L1255.0,230 L1255.0,230 L1320,230" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1222.1" y="211" width="65.80000000000001" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="224" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="middle">&gt;10 khách</text>
+<path d="M930.0,568 L930.0,623.5 L930.0,623.5 L930.0,679" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="606.5" width="109.2" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="619.5" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">landing sẵn sàng</text>
+<path d="M670,493 L605.0,493 L605.0,493 L540,493" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="569.0" y="474" width="72.0" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="605.0" y="487" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">về /review</text>
+<path d="M1190,493 L1255.0,493 L1255.0,493 L1320,493" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1219.0" y="474" width="72.0" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="487" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="middle">lỗi / chặn</text>
+<path d="M930.0,848 L930.0,878.0 L930.0,878.0 L930.0,908" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="861.0" width="53.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="874.0" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">Confirm</text>
+<path d="M670,739 L605.0,739 L605.0,729.5 L540,729.5" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="572.1" y="710.5" width="65.80000000000001" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="605.0" y="723.5" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">ô bị khoá</text>
+<path d="M930.0,1026 L930.0,1064.5 L930.0,1064.5 L930.0,1103" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="1047.5" width="53.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="1060.5" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">ngày mở</text>
+<path d="M1190,967.0 L1255.0,967.0 L1255.0,968 L1320,968" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1222.1" y="948.0" width="65.80000000000001" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="961.0" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="middle">ngày đóng</text>
+<path d="M930.0,1221 L930.0,1251.0 L930.0,1251.0 L930.0,1281" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="1234.0" width="78.2" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="1247.0" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">đã chọn giờ</text>
+<path d="M670,1162.0 L605.0,1162.0 L605.0,1145.0 L540,1145.0" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="572.1" y="1126.0" width="65.80000000000001" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="605.0" y="1139.0" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">thiếu giờ</text>
+<path d="M1190,1162.0 L1255.0,1162.0 L1255.0,1162.0 L1320,1162.0" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1212.8" y="1143.0" width="84.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="1156.0" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="middle">không có giờ</text>
+<path d="M930.0,1399 L930.0,1543.5 L930.0,1543.5 L930.0,1688" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="1526.5" width="115.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="1539.5" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">còn chỗ → /review</text>
+<path d="M1190,1340.0 L1255.0,1340.0 L1255.0,1341 L1320,1341" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="1228.3" y="1321.0" width="53.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="1334.0" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">hết chỗ</text>
+<path d="M1580.0,1467 L1580.0,1497.0 L1580.0,1497.0 L1580.0,1527" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1584.0" y="1480.0" width="96.8" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1588.0" y="1493.0" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="start">hiện phương án</text>
+<path d="M670,1748 L605.0,1748 L605.0,1748 L540,1748" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="569.0" y="1729" width="72.0" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="605.0" y="1742" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">lỗi trường</text>
+<path d="M1190,1748 L1255.0,1748 L1255.0,1738.5 L1320,1738.5" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1212.8" y="1719.5" width="84.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="1732.5" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="middle">social login</text>
+<path d="M930.0,1874 L930.0,2018.5 L930.0,2018.5 L930.0,2163" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="2001.5" width="78.2" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="2014.5" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">form hợp lệ</text>
+<path d="M930.0,2298 L930.0,2328.0 L930.0,2328.0 L930.0,2358" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="2311.0" width="78.2" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="2324.0" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">user đồng ý</text>
+<path d="M1190,2391.5 L1255.0,2391.5 L1255.0,2418 L1320,2418" fill="none" stroke="#5f6368" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-unver)"/>
+<rect x="1228.3" y="2372.5" width="53.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="2385.5" font-size="11.5" font-weight="600" fill="#5f6368" text-anchor="middle">kết quả</text>
+<path d="M930.0,2425 L930.0,2523.0 L930.0,2523.0 L930.0,2621" fill="none" stroke="#1e8e3e" stroke-width="2" marker-end="url(#a-happy)"/>
+<rect x="934.0" y="2506.0" width="72.0" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="938.0" y="2519.0" font-size="11.5" font-weight="600" fill="#1e8e3e" text-anchor="start">thành công</text>
+<path d="M1580.0,2561 L1580.0,2591.0 L1580.0,2591.0 L1580.0,2621" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1584.0" y="2574.0" width="152.6" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1588.0" y="2587.0" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="start">lỗi không tự xử lý được</text>
+<path d="M1190,1852 L1255.0,1852 L1255.0,2028 L1320,2028" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="1219.0" y="1833" width="72.0" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1255.0" y="1846" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">quá 5 phút</text>
+<path d="M670,1852 L605.0,1852 L605.0,2018.5 L540,2018.5" fill="none" stroke="#e37400" stroke-width="2" marker-end="url(#a-edge)"/>
+<rect x="562.8" y="1833" width="84.4" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="605.0" y="1846" font-size="11.5" font-weight="600" fill="#e37400" text-anchor="middle">đổi lựa chọn</text>
+<path d="M1320,1577.5 L1086.0,1577.5 L1086.0,1688" fill="none" stroke="#c5221f" stroke-width="2" marker-end="url(#a-human)"/>
+<rect x="1154.6" y="1558.5" width="96.8" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1203.0" y="1571.5" font-size="11.5" font-weight="600" fill="#c5221f" text-anchor="middle">chọn slot khác</text>
+<g id="N0"><rect x="670" y="170" width="520" height="152" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="170" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="191" font-size="15" font-weight="700" fill="#202124">0. Nhận yêu cầu đặt bàn</text>
+<text x="1178" y="190" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="216" font-size="12.5" fill="#3c4043" xml:space="preserve">Input bắt buộc: ngày, giờ, Adults (≥1), Seniors 70+, Children 7–12,</text>
+<text x="684" y="233" font-size="12.5" fill="#3c4043" xml:space="preserve">Babies ≤6, Họ, Tên, Email, SĐT di động.</text>
+<text x="684" y="250" font-size="12.5" fill="#3c4043" xml:space="preserve">Tuỳ chọn: Mục đích (35 lựa chọn: Birthday, Business, Anniversary…),</text>
+<text x="684" y="267" font-size="12.5" fill="#3c4043" xml:space="preserve">Special request, opt-in marketing (mặc định TẮT).</text>
+<text x="684" y="284" font-size="12.5" fill="#3c4043" xml:space="preserve">Venue: reflections-restaurant (Caravelle Saigon, TableCheck). Không trả</text>
+<text x="684" y="301" font-size="12.5" fill="#3c4043" xml:space="preserve">trước, không deposit, không chọn menu, không câu hỏi bắt buộc.</text>
+</g>
+<g id="L0"><rect x="20" y="170" width="520" height="203" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="20" y="170" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="34" y="191" font-size="15" font-weight="700" fill="#202124">0a. Agent tiền kiểm input (trước khi mở web)</text>
+<text x="528" y="190" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="34" y="216" font-size="12.5" fill="#3c4043" xml:space="preserve">• Email phải có domain hợp lệ: a@b.co ✓, test@gmail ✗, a@b ✗, abc@ ✗</text>
+<text x="34" y="233" font-size="12.5" fill="#3c4043" xml:space="preserve">• SĐT: chỉ nhận DI ĐỘNG. 0912345678 ✓, 912345678 ✓, +84912345678 ✓; số</text>
+<text x="34" y="250" font-size="12.5" fill="#3c4043" xml:space="preserve">  bàn 028 3823 4999 ✗; 9 số 091234567 ✗; chữ &quot;09abc&quot; ✗</text>
+<text x="34" y="267" font-size="12.5" fill="#3c4043" xml:space="preserve">• Adults ≥ 1 (ô Adults không cho chọn 0); tổng khách ≤ 15 (UI khoá các</text>
+<text x="34" y="284" font-size="12.5" fill="#3c4043" xml:space="preserve">  ô còn lại khi đạt 15)</text>
+<text x="34" y="301" font-size="12.5" fill="#3c4043" xml:space="preserve">• Ngày trong [hôm nay … +30 ngày] (cửa sổ thấy được: 03/12 → 02/01; sau</text>
+<text x="34" y="318" font-size="12.5" fill="#3c4043" xml:space="preserve">  đó &quot;closed&quot;)</text>
+<text x="34" y="335" font-size="12.5" fill="#3c4043" xml:space="preserve">• Giờ: Trưa 11:00–13:00, Tối 17:30–21:00, bước 15 phút</text>
+<text x="34" y="352" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Sai/thiếu: hỏi lại user đúng trường đó, KHÔNG đoán.</text>
+</g>
+<g id="R0"><rect x="1320" y="170" width="520" height="135" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="1320" y="170" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="1334" y="191" font-size="15" font-weight="700" fill="#202124">0b. Ngoài khả năng đặt online</text>
+<text x="1828" y="190" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="1334" y="216" font-size="12.5" fill="#3c4043" xml:space="preserve">• Tổng khách 11–15: UI cho chọn nhưng API trả rỗng mọi ngày (đã thử 11,</text>
+<text x="1334" y="233" font-size="12.5" fill="#3c4043" xml:space="preserve">  12, 15 → &quot;No other availability&quot;)</text>
+<text x="1334" y="250" font-size="12.5" fill="#3c4043" xml:space="preserve">• Tổng khách &gt; 15: UI không cho chọn</text>
+<text x="1334" y="267" font-size="12.5" fill="#3c4043" xml:space="preserve">• Yêu cầu chỗ ngồi cụ thể / phòng riêng / sự kiện</text>
+<text x="1334" y="284" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Handoff: gọi F&amp;B (84) 28 3823 4999 hoặc culinary@caravellehotel.com</text>
+</g>
+<g id="N1"><rect x="670" y="433" width="520" height="135" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="433" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="454" font-size="15" font-weight="700" fill="#202124">1. Mở trang đặt bàn</text>
+<text x="1178" y="453" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="479" font-size="12.5" fill="#3c4043" xml:space="preserve">GET tablecheck.com/en/reflections-restaurant/reserve/landing</text>
+<text x="684" y="496" font-size="12.5" fill="#3c4043" xml:space="preserve">→ tự redirect sang /reserve/message (thư chào của nhà hàng)</text>
+<text x="684" y="513" font-size="12.5" fill="#3c4043" xml:space="preserve">→ bấm [Footer Button] &quot;Confirm and continue&quot; → /reserve/landing</text>
+<text x="684" y="530" font-size="12.5" fill="#3c4043" xml:space="preserve">(Bản /vi/ cùng luồng, chỉ khác ngôn ngữ; nên dùng /en/ để selector ổn</text>
+<text x="684" y="547" font-size="12.5" fill="#3c4043" xml:space="preserve">định.)</text>
+</g>
+<g id="L1"><rect x="20" y="433" width="520" height="135" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="20" y="433" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="34" y="454" font-size="15" font-weight="700" fill="#202124">1a. Đang có giỏ (cart) còn hạn trong session</text>
+<text x="528" y="453" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="34" y="479" font-size="12.5" fill="#3c4043" xml:space="preserve">Mở lại landing bị tự chuyển thẳng về /reserve/review của lần chọn trước</text>
+<text x="34" y="496" font-size="12.5" fill="#3c4043" xml:space="preserve">(đã quan sát được).</text>
+<text x="34" y="513" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Agent kiểm tra ngày/giờ/số khách trên review: khớp → đi tiếp bước 6;</text>
+<text x="34" y="530" font-size="12.5" fill="#3c4043" xml:space="preserve">không khớp → bấm &quot;TopNav Go Back Button&quot; về landing (giữ nguyên lựa</text>
+<text x="34" y="547" font-size="12.5" fill="#3c4043" xml:space="preserve">chọn cũ) rồi chọn lại.</text>
+</g>
+<g id="R1"><rect x="1320" y="433" width="520" height="186" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="1320" y="433" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="1334" y="454" font-size="15" font-weight="700" fill="#202124">1b. Không vào được trang</text>
+<text x="1828" y="453" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="1334" y="479" font-size="12.5" fill="#3c4043" xml:space="preserve">• Timeout / lỗi mạng / 5xx → retry tối đa 3 lần, giãn cách tăng dần</text>
+<text x="1334" y="496" font-size="12.5" fill="#3c4043" xml:space="preserve">• Hàng đợi ảo (TableCheck có API /queue/…/heartbeat) → chờ, poll</text>
+<text x="1334" y="513" font-size="12.5" fill="#3c4043" xml:space="preserve">• Captcha / Cloudflare challenge: KHÔNG thấy trong lần dò (không có</text>
+<text x="1334" y="530" font-size="12.5" fill="#3c4043" xml:space="preserve">  script reCAPTCHA/hCaptcha/Turnstile trong mọi chunk JS đã tải) — nếu</text>
+<text x="1334" y="547" font-size="12.5" fill="#3c4043" xml:space="preserve">  xuất hiện thì không tự giải</text>
+<text x="1334" y="564" font-size="12.5" fill="#3c4043" xml:space="preserve">• &quot;Not Accepting Reservations&quot; / 404 (như Miên, Mizumi)</text>
+<text x="1334" y="581" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Hết retry hoặc gặp captcha: HANDOFF, gửi user link + ảnh chụp màn</text>
+<text x="1334" y="598" font-size="12.5" fill="#3c4043" xml:space="preserve">hình.</text>
+</g>
+<g id="N2"><rect x="670" y="679" width="520" height="169" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="679" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="700" font-size="15" font-weight="700" fill="#202124">2. Chọn số khách</text>
+<text x="1178" y="699" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="725" font-size="12.5" fill="#3c4043" xml:space="preserve">[Landing Pax Panel Opener Button] → Party Panel gồm 4 &lt;select data-</text>
+<text x="684" y="742" font-size="12.5" fill="#3c4043" xml:space="preserve">testid=&quot;Counter Select&quot;&gt;: Adults, Seniors, Children, Babies → bấm</text>
+<text x="684" y="759" font-size="12.5" fill="#3c4043" xml:space="preserve">&quot;Confirm&quot;.</text>
+<text x="684" y="776" font-size="12.5" fill="#3c4043" xml:space="preserve">Ràng buộc động: max mỗi ô = 15 − tổng các ô khác; Adults không có lựa</text>
+<text x="684" y="793" font-size="12.5" fill="#3c4043" xml:space="preserve">chọn 0.</text>
+<text x="684" y="810" font-size="12.5" fill="#3c4043" xml:space="preserve">Venue picker có thêm &quot;Nineteen Buffet Restaurant&quot; (nhà hàng khác cùng</text>
+<text x="684" y="827" font-size="12.5" fill="#3c4043" xml:space="preserve">khách sạn) — giữ Reflections.</text>
+</g>
+<g id="L2"><rect x="20" y="679" width="520" height="101" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="20" y="679" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="34" y="700" font-size="15" font-weight="700" fill="#202124">2a. Không đặt được giá trị số khách</text>
+<text x="528" y="699" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="34" y="725" font-size="12.5" fill="#3c4043" xml:space="preserve">select.selectOption thất bại vì ô bị disabled (tổng đã đạt 15) → đặt</text>
+<text x="34" y="742" font-size="12.5" fill="#3c4043" xml:space="preserve">các ô khác về 0 trước, đặt Adults sau.</text>
+<text x="34" y="759" font-size="12.5" fill="#3c4043" xml:space="preserve">User yêu cầu 0 người lớn (chỉ trẻ em) → hỏi lại user.</text>
+</g>
+<g id="N3"><rect x="670" y="908" width="520" height="118" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="908" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="929" font-size="15" font-weight="700" fill="#202124">3. Chọn ngày</text>
+<text x="1178" y="928" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="954" font-size="12.5" fill="#3c4043" xml:space="preserve">[Landing Date Panel Opener Button] → lịch; bấm [data-testid=day] đúng</text>
+<text x="684" y="971" font-size="12.5" fill="#3c4043" xml:space="preserve">ngày.</text>
+<text x="684" y="988" font-size="12.5" fill="#3c4043" xml:space="preserve">API: POST /v2/booking/calendar → {&quot;YYYY-MM-DD&quot;: [] | [&quot;closed&quot;]}. Có</text>
+<text x="684" y="1005" font-size="12.5" fill="#3c4043" xml:space="preserve">thể gọi trực tiếp để kiểm tra trước.</text>
+</g>
+<g id="R3"><rect x="1320" y="908" width="520" height="135" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="1320" y="908" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="1334" y="929" font-size="15" font-weight="700" fill="#202124">3a. Ngày không đặt được</text>
+<text x="1828" y="928" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="1334" y="954" font-size="12.5" fill="#3c4043" xml:space="preserve">• Ngày quá khứ: ô bị disabled</text>
+<text x="1334" y="971" font-size="12.5" fill="#3c4043" xml:space="preserve">• Ngày ngoài cửa sổ ~30 ngày: API trả &quot;closed&quot; (vd. 03/01 trở đi)</text>
+<text x="1334" y="988" font-size="12.5" fill="#3c4043" xml:space="preserve">• Ngày nhà hàng đóng cửa</text>
+<text x="1334" y="1005" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Báo user lý do + đề xuất ngày gần nhất còn mở; chờ user chọn (quyết</text>
+<text x="1334" y="1022" font-size="12.5" fill="#3c4043" xml:space="preserve">định thuộc về user).</text>
+</g>
+<g id="N4"><rect x="670" y="1103" width="520" height="118" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="1103" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="1124" font-size="15" font-weight="700" fill="#202124">4. Chọn giờ</text>
+<text x="1178" y="1123" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="1149" font-size="12.5" fill="#3c4043" xml:space="preserve">[Landing Time Panel Opener Button] → danh sách [Landing Time Button]</text>
+<text x="684" y="1166" font-size="12.5" fill="#3c4043" xml:space="preserve">chia nhóm Lunch / Dinner. Bấm đúng giờ (vd. &quot;7:00 PM&quot;).</text>
+<text x="684" y="1183" font-size="12.5" fill="#3c4043" xml:space="preserve">API: POST /v2/booking/meals_v2 → {meals:{lunch:[{t,a,rr}], dinner:[…]}}</text>
+<text x="684" y="1200" font-size="12.5" fill="#3c4043" xml:space="preserve">(t là giờ UTC, VN = UTC+7).</text>
+</g>
+<g id="L4"><rect x="20" y="1103" width="520" height="84" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="20" y="1103" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="34" y="1124" font-size="15" font-weight="700" fill="#202124">4a. Bấm Find khi chưa chọn giờ</text>
+<text x="528" y="1123" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="34" y="1149" font-size="12.5" fill="#3c4043" xml:space="preserve">Nút &quot;Find availability&quot; không làm gì (đứng yên ở landing, không báo</text>
+<text x="34" y="1166" font-size="12.5" fill="#3c4043" xml:space="preserve">lỗi). → Agent phải kiểm tra nút giờ đã có giá trị trước khi bấm Find.</text>
+</g>
+<g id="R4"><rect x="1320" y="1103" width="520" height="118" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="1320" y="1103" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="1334" y="1124" font-size="15" font-weight="700" fill="#202124">4b. Giờ user muốn không có trong danh sách</text>
+<text x="1828" y="1123" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="1334" y="1149" font-size="12.5" fill="#3c4043" xml:space="preserve">• Hôm nay: chỉ còn slot sau một khoảng đặt trước (lúc 17:3x chỉ còn</text>
+<text x="1334" y="1166" font-size="12.5" fill="#3c4043" xml:space="preserve">  20:00–21:00)</text>
+<text x="1334" y="1183" font-size="12.5" fill="#3c4043" xml:space="preserve">• Giờ ngoài ca (vd. 15:00, 22:00) hoặc không đúng bước 15&#x27;</text>
+<text x="1334" y="1200" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Agent làm tròn KHÔNG tự ý; đưa ra các slot gần nhất cho user chọn.</text>
+</g>
+<g id="N5"><rect x="670" y="1281" width="520" height="118" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="1281" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="1302" font-size="15" font-weight="700" fill="#202124">5. Find availability</text>
+<text x="1178" y="1301" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="1327" font-size="12.5" fill="#3c4043" xml:space="preserve">[Landing Find A Table Button] → POST /v2/booking/cart (tạo giỏ,</text>
+<text x="684" y="1344" font-size="12.5" fill="#3c4043" xml:space="preserve">payment_type:&quot;none&quot;) + POST /v2/booking/availability_v5/grid</text>
+<text x="684" y="1361" font-size="12.5" fill="#3c4043" xml:space="preserve">• Còn chỗ → /reserve/review, giữ bàn 05:00 (happy path, đã kiểm: 2</text>
+<text x="684" y="1378" font-size="12.5" fill="#3c4043" xml:space="preserve">  khách, 10/12 19:00 và 17/12 12:00)</text>
+</g>
+<g id="R5"><rect x="1320" y="1281" width="520" height="186" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="1320" y="1281" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="1334" y="1302" font-size="15" font-weight="700" fill="#202124">5a. Hết chỗ cho giờ đã chọn → /reserve/availability</text>
+<text x="1828" y="1301" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="1334" y="1327" font-size="12.5" fill="#3c4043" xml:space="preserve">&quot;There is no availability for your chosen time…&quot;</text>
+<text x="1334" y="1344" font-size="12.5" fill="#3c4043" xml:space="preserve">• &quot;Other dates with availability&quot;: hàng ngày + ô giờ [Time Grid Cell]</text>
+<text x="1334" y="1361" font-size="12.5" fill="#3c4043" xml:space="preserve">• &quot;Other venues with availability&quot;: Nineteen Buffet (bấm vào sẽ sang</text>
+<text x="1334" y="1378" font-size="12.5" fill="#3c4043" xml:space="preserve">  NHÀ HÀNG KHÁC, có trang message riêng)</text>
+<text x="1334" y="1395" font-size="12.5" fill="#3c4043" xml:space="preserve">• &quot;Show dates after …&quot; mở rộng thêm ~1 tháng</text>
+<text x="1334" y="1412" font-size="12.5" fill="#3c4043" xml:space="preserve">• Không còn gì: &quot;No other availability found between …&quot;</text>
+<text x="1334" y="1429" font-size="12.5" fill="#3c4043" xml:space="preserve">Lưu ý: ô giờ ở bước 4 hiện &quot;a:true&quot; vẫn có thể hết chỗ ở bước này (đã</text>
+<text x="1334" y="1446" font-size="12.5" fill="#3c4043" xml:space="preserve">gặp với Chapter) → tin kết quả bước 5.</text>
+</g>
+<g id="R5b"><rect x="1320" y="1527" width="520" height="101" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="1320" y="1527" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="1334" y="1548" font-size="15" font-weight="700" fill="#202124">5b. User chọn phương án thay thế</text>
+<text x="1828" y="1547" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="1334" y="1573" font-size="12.5" fill="#3c4043" xml:space="preserve">Agent liệt kê ngày/giờ thay thế (+ cảnh báo nếu là nhà hàng khác). User</text>
+<text x="1334" y="1590" font-size="12.5" fill="#3c4043" xml:space="preserve">chọn → bấm ô tương ứng → về bước 6. User từ chối / không còn lựa chọn →</text>
+<text x="1334" y="1607" font-size="12.5" fill="#3c4043" xml:space="preserve">kết thúc, gợi ý gọi nhà hàng.</text>
+</g>
+<g id="N6"><rect x="670" y="1688" width="520" height="186" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="1688" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="1709" font-size="15" font-weight="700" fill="#202124">6. Điền form trên /reserve/review</text>
+<text x="1178" y="1708" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="1734" font-size="12.5" fill="#3c4043" xml:space="preserve">Đồng hồ &quot;We&#x27;re holding this table for 05:00 minutes&quot;.</text>
+<text x="684" y="1751" font-size="12.5" fill="#3c4043" xml:space="preserve">Trường bắt buộc: firstName, lastName, email, phone (+ chọn quốc gia,</text>
+<text x="684" y="1768" font-size="12.5" fill="#3c4043" xml:space="preserve">mặc định Vietnam +84).</text>
+<text x="684" y="1785" font-size="12.5" fill="#3c4043" xml:space="preserve">Tuỳ chọn: Purpose of visit (react-select, giá trị vào input ẩn</text>
+<text x="684" y="1802" font-size="12.5" fill="#3c4043" xml:space="preserve">&quot;objective&quot;), customerRequest, allowMarketing.</text>
+<text x="684" y="1819" font-size="12.5" fill="#3c4043" xml:space="preserve">Không có: thanh toán, deposit, câu hỏi bắt buộc, checkbox chính sách</text>
+<text x="684" y="1836" font-size="12.5" fill="#3c4043" xml:space="preserve">huỷ.</text>
+<text x="684" y="1853" font-size="12.5" fill="#3c4043" xml:space="preserve">Tên có dấu (Nguyễn / Văn A) nhập bình thường.</text>
+</g>
+<g id="L6"><rect x="20" y="1688" width="520" height="220" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="20" y="1688" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="34" y="1709" font-size="15" font-weight="700" fill="#202124">6a. Lỗi validation (chỉ phía client, không gọi API)</text>
+<text x="528" y="1708" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="34" y="1734" font-size="12.5" fill="#3c4043" xml:space="preserve">Bấm &quot;Confirm booking&quot; với dữ liệu sai → ở lại /review, hiện lỗi dưới</text>
+<text x="34" y="1751" font-size="12.5" fill="#3c4043" xml:space="preserve">trường:</text>
+<text x="34" y="1768" font-size="12.5" fill="#3c4043" xml:space="preserve">• &quot;First name is required&quot; / &quot;Last name is required&quot; / &quot;Email is</text>
+<text x="34" y="1785" font-size="12.5" fill="#3c4043" xml:space="preserve">  required&quot; / &quot;Phone number is required&quot;</text>
+<text x="34" y="1802" font-size="12.5" fill="#3c4043" xml:space="preserve">• &quot;Email address is invalid&quot;</text>
+<text x="34" y="1819" font-size="12.5" fill="#3c4043" xml:space="preserve">• &quot;Phone number is invalid&quot;</text>
+<text x="34" y="1836" font-size="12.5" fill="#3c4043" xml:space="preserve">Ô phone không chặn ký tự chữ, không có maxlength → phải tự chuẩn hoá</text>
+<text x="34" y="1853" font-size="12.5" fill="#3c4043" xml:space="preserve">trước.</text>
+<text x="34" y="1870" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Map lỗi về trường → hỏi user giá trị đúng → điền lại (giữ bàn vẫn</text>
+<text x="34" y="1887" font-size="12.5" fill="#3c4043" xml:space="preserve">chạy!).</text>
+</g>
+<g id="R6"><rect x="1320" y="1688" width="520" height="101" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="1320" y="1688" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="1334" y="1709" font-size="15" font-weight="700" fill="#202124">6b. Nút đăng nhập Facebook / Google</text>
+<text x="1828" y="1708" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="1334" y="1734" font-size="12.5" fill="#3c4043" xml:space="preserve">Bấm Google → điều hướng cả trang sang accounts.google.com (OAuth). Cần</text>
+<text x="1334" y="1751" font-size="12.5" fill="#3c4043" xml:space="preserve">mật khẩu/2FA của user.</text>
+<text x="1334" y="1768" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Agent KHÔNG dùng; luôn điền tay. Nếu lỡ vào → Back về /review.</text>
+</g>
+<g id="R6c"><rect x="1320" y="1968" width="520" height="135" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="1320" y="1968" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="1334" y="1989" font-size="15" font-weight="700" fill="#202124">6c. Hết 5 phút giữ bàn</text>
+<text x="1828" y="1988" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="1334" y="2014" font-size="12.5" fill="#3c4043" xml:space="preserve">Đã quan sát: KHÔNG bị đẩy ra; banner đổi thành &quot;You can try to complete</text>
+<text x="1334" y="2031" font-size="12.5" fill="#3c4043" xml:space="preserve">your booking, but it may no longer be available.&quot;; nút Confirm vẫn bấm</text>
+<text x="1334" y="2048" font-size="12.5" fill="#3c4043" xml:space="preserve">được.</text>
+<text x="1334" y="2065" font-size="12.5" fill="#3c4043" xml:space="preserve">→ Agent: nếu còn chờ user trả lời quá ~4 phút, quay lại landing (Back</text>
+<text x="1334" y="2082" font-size="12.5" fill="#3c4043" xml:space="preserve">giữ lựa chọn) và Find lại để giữ bàn mới, rồi mới submit.</text>
+</g>
+<g id="L6b"><rect x="20" y="1968" width="520" height="101" rx="10" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+<rect x="20" y="1968" width="520" height="30" rx="10" fill="#e37400" opacity="0.12"/>
+<text x="34" y="1989" font-size="15" font-weight="700" fill="#202124">6d. Muốn đổi ngày / giờ / số khách</text>
+<text x="528" y="1988" font-size="10" font-weight="700" fill="#e37400" text-anchor="end">EDGE · agent tự xử lý</text>
+<text x="34" y="2014" font-size="12.5" fill="#3c4043" xml:space="preserve">&quot;Edit&quot; ở Reservation Details mở panel chọn lại; hoặc &quot;TopNav Go Back</text>
+<text x="34" y="2031" font-size="12.5" fill="#3c4043" xml:space="preserve">Button&quot; → landing (giữ lựa chọn cũ) → quay lại bước 2–5. Dữ liệu đã gõ</text>
+<text x="34" y="2048" font-size="12.5" fill="#3c4043" xml:space="preserve">trong form được giữ.</text>
+</g>
+<g id="N7"><rect x="670" y="2163" width="520" height="135" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="670" y="2163" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="684" y="2184" font-size="15" font-weight="700" fill="#202124">7. Cổng xác nhận của người dùng (bắt buộc)</text>
+<text x="1178" y="2183" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="684" y="2209" font-size="12.5" fill="#3c4043" xml:space="preserve">Submit tạo đặt bàn THẬT ở nhà hàng → agent hiển thị tóm tắt: nhà hàng,</text>
+<text x="684" y="2226" font-size="12.5" fill="#3c4043" xml:space="preserve">ngày, giờ, số khách theo nhóm, họ tên, email, SĐT, yêu cầu đặc biệt →</text>
+<text x="684" y="2243" font-size="12.5" fill="#3c4043" xml:space="preserve">chờ user &quot;Đồng ý&quot;.</text>
+<text x="684" y="2260" font-size="12.5" fill="#3c4043" xml:space="preserve">User sửa → quay lại bước tương ứng. User huỷ → bấm Back, kết thúc,</text>
+<text x="684" y="2277" font-size="12.5" fill="#3c4043" xml:space="preserve">không submit.</text>
+</g>
+<g id="N8"><rect x="670" y="2358" width="520" height="67" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="2358" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="2379" font-size="15" font-weight="700" fill="#202124">8. Bấm &quot;Confirm booking&quot;</text>
+<text x="1178" y="2378" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="2404" font-size="12.5" fill="#3c4043" xml:space="preserve">[Footer Button] &quot;Confirm booking&quot;. Chỉ bấm MỘT lần; chờ điều hướng.</text>
+</g>
+<g id="R8"><rect x="1320" y="2358" width="520" height="203" rx="10" fill="#f1f3f4" stroke="#5f6368" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="1320" y="2358" width="520" height="30" rx="10" fill="#5f6368" opacity="0.12"/>
+<text x="1334" y="2379" font-size="15" font-weight="700" fill="#202124">8a. Kết quả sau submit — CHƯA XÁC MINH</text>
+<text x="1828" y="2378" font-size="10" font-weight="700" fill="#5f6368" text-anchor="end">CHƯA XÁC MINH</text>
+<text x="1334" y="2404" font-size="12.5" fill="#3c4043" xml:space="preserve">Không submit thật khi dò (tránh tạo đặt bàn giả). Cần 1 lần chạy thật</text>
+<text x="1334" y="2421" font-size="12.5" fill="#3c4043" xml:space="preserve">được user đồng ý để xác nhận:</text>
+<text x="1334" y="2438" font-size="12.5" fill="#3c4043" xml:space="preserve">• Trang thành công + mã đặt chỗ + email/SMS xác nhận</text>
+<text x="1334" y="2455" font-size="12.5" fill="#3c4043" xml:space="preserve">• Lỗi server: slot vừa bị người khác lấy / giỏ hết hạn → quay lại bước</text>
+<text x="1334" y="2472" font-size="12.5" fill="#3c4043" xml:space="preserve">  5</text>
+<text x="1334" y="2489" font-size="12.5" fill="#3c4043" xml:space="preserve">• Trùng booking (cùng email/giờ)</text>
+<text x="1334" y="2506" font-size="12.5" fill="#3c4043" xml:space="preserve">• Captcha / xác minh OTP lúc submit (không thấy trong JS) → handoff</text>
+<text x="1334" y="2523" font-size="12.5" fill="#3c4043" xml:space="preserve">• Mất mạng giữa chừng → KHÔNG bấm lại (rủi ro đặt 2 lần); kiểm tra</text>
+<text x="1334" y="2540" font-size="12.5" fill="#3c4043" xml:space="preserve">  email xác nhận hoặc handoff.</text>
+</g>
+<g id="N9"><rect x="670" y="2621" width="520" height="118" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="2"/>
+<rect x="670" y="2621" width="520" height="30" rx="10" fill="#1e8e3e" opacity="0.12"/>
+<text x="684" y="2642" font-size="15" font-weight="700" fill="#202124">9. Trả kết quả cho người dùng</text>
+<text x="1178" y="2641" font-size="10" font-weight="700" fill="#1e8e3e" text-anchor="end">HAPPY</text>
+<text x="684" y="2667" font-size="12.5" fill="#3c4043" xml:space="preserve">Thành công: mã đặt chỗ, ngày/giờ/số khách, địa chỉ (Caravelle Saigon,</text>
+<text x="684" y="2684" font-size="12.5" fill="#3c4043" xml:space="preserve">19-23 Lam Sơn, Q.1), ghi chú nhà hàng sẽ liên hệ nếu cần.</text>
+<text x="684" y="2701" font-size="12.5" fill="#3c4043" xml:space="preserve">Sửa/huỷ sau này: qua link trong email xác nhận (TableCheck có trang</text>
+<text x="684" y="2718" font-size="12.5" fill="#3c4043" xml:space="preserve">Amend/Cancel) — ngoài phạm vi luồng này.</text>
+</g>
+<g id="H"><rect x="1320" y="2621" width="520" height="101" rx="10" fill="#fde7e9" stroke="#c5221f" stroke-width="2"/>
+<rect x="1320" y="2621" width="520" height="30" rx="10" fill="#c5221f" opacity="0.12"/>
+<text x="1334" y="2642" font-size="15" font-weight="700" fill="#202124">HANDOFF chung</text>
+<text x="1828" y="2641" font-size="10" font-weight="700" fill="#c5221f" text-anchor="end">HANDOFF → NGƯỜI DÙNG</text>
+<text x="1334" y="2667" font-size="12.5" fill="#3c4043" xml:space="preserve">Gửi user: bước đang dở, lý do, ảnh chụp màn hình, link trang hiện tại,</text>
+<text x="1334" y="2684" font-size="12.5" fill="#3c4043" xml:space="preserve">thông tin đã nhập; kèm kênh liên hệ nhà hàng: (84) 28 3823 4999 ·</text>
+<text x="1334" y="2701" font-size="12.5" fill="#3c4043" xml:space="preserve">culinary@caravellehotel.com.</text>
+</g>
+</svg>
