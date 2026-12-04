@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="2146" viewBox="0 0 1340 2146" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.5"/></marker></defs>
+<rect width="1340" height="2146" fill="#fff"/>
+<rect x="10" y="8" width="1320" height="2130" fill="none" stroke="#222" stroke-width="1.2"/>
+<line x1="10" y1="54" x2="1330" y2="54" stroke="#222"/>
+<text x="670.0" y="38" text-anchor="middle" font-size="18" font-weight="700">Luồng đặt bàn tại Nhà hàng Mẫu (ví dụ minh hoạ cấu trúc)</text>
+<line x1="10" y1="90" x2="1330" y2="90" stroke="#222"/>
+<text x="175.0" y="77" text-anchor="middle" font-size="14">Khách hàng</text>
+<text x="505.0" y="77" text-anchor="middle" font-size="14">AI Agent (Browser Use)</text>
+<line x1="340" y1="54" x2="340" y2="2138" stroke="#222"/>
+<text x="835.0" y="77" text-anchor="middle" font-size="14">Website đặt bàn</text>
+<line x1="670" y1="54" x2="670" y2="2138" stroke="#222"/>
+<text x="1165.0" y="77" text-anchor="middle" font-size="14">Nhà hàng</text>
+<line x1="1000" y1="54" x2="1000" y2="2138" stroke="#222"/>
+<path d="M175.0,124.0 L175.0,178.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M302.0,212.0 L378.0,212.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M505.0,254.0 L505.0,300.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M400.0,332.0 L302.0,332.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M302.0,332.0 L376.0,332.0 L376.0,212.0 L378.0,212.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M505.0,364.0 L505.0,410.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M400.0,442.0 L302.0,442.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,468.0 L175.0,520.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M505.0,474.0 L505.0,590.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M632.0,616.0 L708.0,616.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M708.0,616.0 L706.0,616.0 L706.0,720.0 L632.0,720.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M632.0,720.0 L730.0,720.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M835.0,752.0 L835.0,824.0 L632.0,824.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M378.0,824.0 L302.0,824.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,842.0 L175.0,896.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,960.0 L175.0,1006.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M280.0,928.0 L313.0,928.0 L313.0,720.0 L378.0,720.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M940.0,720.0 L964.0,720.0 L964.0,1110.0 L632.0,1110.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M505.0,1144.0 L505.0,1204.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M378.0,1222.0 L280.0,1222.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,1254.0 L175.0,1300.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,1190.0 L175.0,1110.0 L378.0,1110.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M70.0,1222.0 L46.0,1222.0 L46.0,1402.0 L378.0,1402.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M632.0,1402.0 L730.0,1402.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M835.0,1434.0 L835.0,1498.0 L632.0,1498.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M378.0,1498.0 L367.0,1498.0 L367.0,1110.0 L378.0,1110.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M940.0,1402.0 L964.0,1402.0 L964.0,1588.0 L632.0,1588.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M378.0,1588.0 L302.0,1588.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,1606.0 L175.0,1660.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M730.0,1402.0 L706.0,1402.0 L706.0,1756.0 L1038.0,1756.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M1165.0,1782.0 L1165.0,1828.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M1060.0,1860.0 L632.0,1860.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M378.0,1860.0 L302.0,1860.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,1878.0 L175.0,1923.0 L1165.0,1923.0 L1165.0,1946.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M1270.0,1860.0 L1294.0,1860.0 L1294.0,1964.0 L1292.0,1964.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M1038.0,1964.0 L302.0,1964.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M175.0,1990.0 L175.0,2036.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<circle cx="175.0" cy="112.0" r="11" fill="#222"/>
+<rect x="48.0" y="178.0" width="254" height="68" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="201.6" font-size="13" text-anchor="middle">Yêu cầu đặt bàn: ngày, giờ, số</text>
+<text x="175.0" y="217.6" font-size="13" text-anchor="middle">khách, họ tên, email, số di động,</text>
+<text x="175.0" y="233.6" font-size="13" text-anchor="middle">ghi chú</text>
+<rect x="378.0" y="170.0" width="254" height="84" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="193.6" font-size="13" text-anchor="middle">Kiểm tra thông tin: đủ trường,</text>
+<text x="505.0" y="209.6" font-size="13" text-anchor="middle">email và số điện thoại đúng dạng,</text>
+<text x="505.0" y="225.6" font-size="13" text-anchor="middle">ngày giờ trong giờ mở cửa, số</text>
+<text x="505.0" y="241.6" font-size="13" text-anchor="middle">khách trong giới hạn</text>
+<path d="M505.0,300.0 L610.0,332.0 L505.0,364.0 L400.0,332.0 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="336.0" font-size="12" text-anchor="middle">Thông tin hợp lệ?</text>
+<rect x="48.0" y="314.0" width="254" height="36" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="337.6" font-size="13" text-anchor="middle">Bổ sung hoặc sửa thông tin</text>
+<path d="M505.0,410.0 L610.0,442.0 L505.0,474.0 L400.0,442.0 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="446.0" font-size="12" text-anchor="middle">Đặt online được?</text>
+<rect x="48.0" y="416.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="439.6" font-size="13" text-anchor="middle">Liên hệ trực tiếp nhà hàng (nhóm</text>
+<text x="175.0" y="455.6" font-size="13" text-anchor="middle">lớn, phòng riêng)</text>
+<circle cx="175.0" cy="532.0" r="12" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="175.0" cy="532.0" r="7" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="378.0" y="590.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="613.6" font-size="13" text-anchor="middle">Mở trang đặt bàn, bấm &quot;Đồng ý&quot; ở</text>
+<text x="505.0" y="629.6" font-size="13" text-anchor="middle">thông báo chính sách</text>
+<rect x="708.0" y="590.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="835.0" y="613.6" font-size="13" text-anchor="middle">Hiển thị trang chọn ngày, giờ, số</text>
+<text x="835.0" y="629.6" font-size="13" text-anchor="middle">khách</text>
+<rect x="378.0" y="694.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="717.6" font-size="13" text-anchor="middle">Chọn số khách, ngày, giờ; bấm &quot;Tìm</text>
+<text x="505.0" y="733.6" font-size="13" text-anchor="middle">bàn&quot;</text>
+<path d="M835.0,688.0 L940.0,720.0 L835.0,752.0 L730.0,720.0 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="835.0" y="724.0" font-size="12" text-anchor="middle">Còn bàn?</text>
+<rect x="378.0" y="798.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="821.6" font-size="13" text-anchor="middle">Báo hết bàn, liệt kê giờ khác</text>
+<text x="505.0" y="837.6" font-size="13" text-anchor="middle">website gợi ý</text>
+<rect x="48.0" y="806.0" width="254" height="36" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="829.6" font-size="13" text-anchor="middle">Chọn giờ khác hoặc dừng</text>
+<path d="M175.0,896.0 L280.0,928.0 L175.0,960.0 L70.0,928.0 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="932.0" font-size="12" text-anchor="middle">Đổi giờ?</text>
+<circle cx="175.0" cy="1018.0" r="12" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="175.0" cy="1018.0" r="7" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="378.0" y="1076.0" width="254" height="68" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="1099.6" font-size="13" text-anchor="middle">Điền form: Họ tên, Email, Số điện</text>
+<text x="505.0" y="1115.6" font-size="13" text-anchor="middle">thoại, Ghi chú; không tick nhận</text>
+<text x="505.0" y="1131.6" font-size="13" text-anchor="middle">quảng cáo</text>
+<rect x="378.0" y="1204.0" width="254" height="36" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="1227.6" font-size="13" text-anchor="middle">Gửi khách bản tóm tắt</text>
+<path d="M175.0,1190.0 L280.0,1222.0 L175.0,1254.0 L70.0,1222.0 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="1226.0" font-size="12" text-anchor="middle">Khách đồng ý?</text>
+<circle cx="175.0" cy="1312.0" r="12" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="175.0" cy="1312.0" r="7" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="378.0" y="1376.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="1399.6" font-size="13" text-anchor="middle">Bấm &quot;Xác nhận đặt bàn&quot; đúng một</text>
+<text x="505.0" y="1415.6" font-size="13" text-anchor="middle">lần</text>
+<path d="M835.0,1370.0 L940.0,1402.0 L835.0,1434.0 L730.0,1402.0 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="835.0" y="1406.0" font-size="12" text-anchor="middle">Kết quả gửi?</text>
+<rect x="378.0" y="1480.0" width="254" height="36" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="1503.6" font-size="13" text-anchor="middle">Đọc lỗi dưới ô, hỏi lại khách</text>
+<rect x="378.0" y="1562.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="1585.6" font-size="13" text-anchor="middle">Không bấm lại; gửi khách link, ảnh</text>
+<text x="505.0" y="1601.6" font-size="13" text-anchor="middle">màn hình, thông tin đã nhập</text>
+<rect x="48.0" y="1570.0" width="254" height="36" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="1593.6" font-size="13" text-anchor="middle">Tự hoàn tất hoặc gọi nhà hàng</text>
+<circle cx="175.0" cy="1672.0" r="12" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="175.0" cy="1672.0" r="7" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="1038.0" y="1730.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="1165.0" y="1753.6" font-size="13" text-anchor="middle">Nhà hàng kiểm tra tình trạng bàn</text>
+<text x="1165.0" y="1769.6" font-size="13" text-anchor="middle">(*)</text>
+<path d="M1165.0,1828.0 L1270.0,1860.0 L1165.0,1892.0 L1060.0,1860.0 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="1165.0" y="1864.0" font-size="12" text-anchor="middle">Cần cọc?</text>
+<rect x="378.0" y="1834.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="505.0" y="1857.6" font-size="13" text-anchor="middle">Báo số tiền cọc và hướng dẫn</text>
+<text x="505.0" y="1873.6" font-size="13" text-anchor="middle">chuyển khoản</text>
+<rect x="48.0" y="1842.0" width="254" height="36" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="1865.6" font-size="13" text-anchor="middle">Hoàn tất đặt cọc</text>
+<rect x="1038.0" y="1946.0" width="254" height="36" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="1165.0" y="1969.6" font-size="13" text-anchor="middle">Gửi xác nhận qua email / SMS (*)</text>
+<rect x="48.0" y="1938.0" width="254" height="52" rx="14" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="175.0" y="1961.6" font-size="13" text-anchor="middle">Nhận xác nhận, đối chiếu ngày,</text>
+<text x="175.0" y="1977.6" font-size="13" text-anchor="middle">giờ, số khách</text>
+<circle cx="175.0" cy="2048.0" r="12" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="175.0" cy="2048.0" r="7" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="304.2" y="314.0" width="95.0" height="15" fill="#fff" opacity="0.85"/>
+<text x="306.2" y="326.0" font-size="12" font-weight="700">Thiếu hoặc sai</text>
+<rect x="509.0" y="368.0" width="43.0" height="15" fill="#fff" opacity="0.85"/>
+<text x="511.0" y="380.0" font-size="12" font-weight="700">Hợp lệ</text>
+<rect x="304.0" y="424.0" width="114.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="306.0" y="436.0" font-size="12" font-weight="700">Cần liên hệ riêng</text>
+<rect x="509.0" y="478.0" width="75.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="511.0" y="490.0" font-size="12" font-weight="700">Đặt qua web</text>
+<rect x="839.0" y="756.0" width="49.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="841.0" y="768.0" font-size="12" font-weight="700">Hết bàn</text>
+<rect x="179.0" y="964.0" width="30.0" height="15" fill="#fff" opacity="0.85"/>
+<text x="181.0" y="976.0" font-size="12" font-weight="700">Dừng</text>
+<rect x="282.0" y="910.0" width="49.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="284.0" y="922.0" font-size="12" font-weight="700">Đổi giờ</text>
+<rect x="942.0" y="702.0" width="49.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="944.0" y="714.0" font-size="12" font-weight="700">Còn bàn</text>
+<rect x="179.0" y="1258.0" width="23.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="181.0" y="1270.0" font-size="12" font-weight="700">Huỷ</text>
+<rect x="179.0" y="1172.0" width="49.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="181.0" y="1184.0" font-size="12" font-weight="700">Cần sửa</text>
+<rect x="48" y="1204.0" width="43.0" height="15" fill="#fff" opacity="0.85"/>
+<text x="50" y="1216.0" font-size="12" font-weight="700">Đồng ý</text>
+<rect x="839.0" y="1438.0" width="88.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="841.0" y="1450.0" font-size="12" font-weight="700">Thông tin sai</text>
+<rect x="942.0" y="1384.0" width="127.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="944.0" y="1396.0" font-size="12" font-weight="700">Captcha, mã, lỗi lạ</text>
+<rect x="708" y="1384.0" width="43.0" height="15" fill="#fff" opacity="0.85"/>
+<text x="710" y="1396.0" font-size="12" font-weight="700">Đã gửi</text>
+<rect x="821.6" y="1842.0" width="49.5" height="15" fill="#fff" opacity="0.85"/>
+<text x="823.6" y="1854.0" font-size="12" font-weight="700">Cần cọc</text>
+<rect x="1272.0" y="1842.0" width="56.0" height="15" fill="#fff" opacity="0.85"/>
+<text x="1274.0" y="1854.0" font-size="12" font-weight="700">Miễn cọc</text>
+<text x="24" y="2124" font-size="12" font-style="italic" fill="#444">(*) Ví dụ minh hoạ cấu trúc file, không phải dữ liệu của nhà hàng thật.</text>
+</svg>

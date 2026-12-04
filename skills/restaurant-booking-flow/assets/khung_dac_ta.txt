@@ -1,0 +1,101 @@
+WORKFLOW ĐẶT BÀN - <TÊN NHÀ HÀNG> TRÊN <NỀN TẢNG ĐẶT BÀN>
+
+Tài liệu này mô tả đầy đủ luồng đặt bàn để copilot dựng workflow. Mọi bước, nhãn nút và thông báo đều đã
+quan sát trực tiếp trên website ngày <NGÀY KHÁM PHÁ>, trừ các bước ghi "CHƯA KIỂM CHỨNG".
+
+====================================================================
+PHẦN 1. THÔNG TIN CHUNG
+====================================================================
+Nhà hàng: <tên>
+Địa chỉ: <địa chỉ>
+Liên hệ nhà hàng (dùng khi chuyển cho khách): <số điện thoại>, <email>
+Hệ thống đặt bàn: <nền tảng>
+Trang bắt đầu: <link, bản ngôn ngữ cố định>
+Đặt cọc / trả trước: <không có | có: bao nhiêu, điều kiện nào>
+Chọn menu: <không có | có: mô tả>
+Câu hỏi bắt buộc của nhà hàng: <không có | liệt kê nguyên văn và các lựa chọn>
+Đăng nhập: <không bắt buộc | bắt buộc>
+Captcha: <không thấy | thấy ở bước nào>
+Thời gian giữ bàn: <N phút kể từ ... | không giữ>
+Kết quả sau khi gửi: <đặt được ngay | yêu cầu chờ nhà hàng xác nhận | CHƯA KIỂM CHỨNG>
+Các bên tham gia:
+  <MÃ> = <tên bên> (mỗi bên một làn trên sơ đồ)
+
+====================================================================
+PHẦN 2. THÔNG TIN CẦN LẤY TỪ KHÁCH
+====================================================================
+Bắt buộc:
+- <trường>: <giới hạn>
+Không bắt buộc:
+- <trường>: <mặc định nếu có, chỉ cho trường không phải thông tin cá nhân>
+Họ tên, email, số điện thoại, ngày và giờ KHÔNG có giá trị mặc định. Thiếu thì hỏi khách.
+
+====================================================================
+PHẦN 3. QUY TẮC KIỂM TRA THÔNG TIN (agent làm trước khi mở website)
+====================================================================
+Quy tắc 1. <nội dung>
+  Đúng: <ví dụ>   Sai: <ví dụ>   Xử lý khi sai: <...>
+Quy tắc 2. ...
+
+====================================================================
+PHẦN 4. LUỒNG CHI TIẾT TỪNG BƯỚC
+====================================================================
+Mã bước giống hệt mã trên sơ đồ. Chữ cái đầu cho biết ai làm: <C = khách, A = agent, W = website, ...>.
+Mã bắt đầu bằng D là điểm rẽ. Mã E là kết thúc.
+
+--------------------------------------------------------------------
+GIAI ĐOẠN 1. <TÊN GIAI ĐOẠN>
+--------------------------------------------------------------------
+<MÃ> (<Bên làm>) <Việc làm, cách làm từng thao tác, nhãn nút nguyên văn>
+Dấu hiệu nhận biết: <chữ / ô thấy trên màn hình>
+Xong khi: <thấy gì>
+Tiếp theo: <MÃ>.
+
+<MÃ D...> (<Bên>) <Câu hỏi rẽ>?
+- <Ngả 1> (dấu hiệu: ...): sang <MÃ>.
+- <Ngả 2> (dấu hiệu: ...): sang <MÃ>.
+
+<MÃ E...> Kết thúc. Trạng thái: <TEN_TRANG_THAI>.
+
+====================================================================
+PHẦN 5. DANH SÁCH CHUYỂN BƯỚC (khớp từng mũi tên trên sơ đồ)
+====================================================================
+S -> C1
+D1 -> C2 (Thiếu hoặc sai)
+...
+Tổng: <số> chuyển bước.
+
+====================================================================
+PHẦN 6. MẪU TIN NHẮN GỬI KHÁCH
+====================================================================
+Hỏi bổ sung: "..."
+Hết bàn, đưa lựa chọn: "..."
+Tóm tắt trước khi gửi: "Em xin xác nhận lại: <nhà hàng>, <thứ, ngày>, <giờ>, <số khách>, tên <...>, email <...>,
+  số điện thoại <...>, ghi chú <...>. Anh/chị trả lời ĐỒNG Ý để em gửi, hoặc cho em biết cần sửa gì."
+Chuyển khách tự làm: "..."
+Chuyển liên hệ nhà hàng: "..."
+Thành công: "..."
+Chờ nhà hàng xác nhận: "..."
+
+====================================================================
+PHẦN 7. QUY TẮC AN TOÀN
+====================================================================
+- Chỉ bấm "<nhãn nút gửi>" sau khi khách đồng ý tóm tắt, và chỉ bấm đúng một lần.
+- Sau khi bấm gửi mà trang treo / lỗi: không bấm lại, chuyển khách kiểm tra email hoặc gọi nhà hàng.
+- Không đăng nhập, không giải captcha, không nhập mã xác minh, không nhập thẻ / OTP.
+- Không tick nhận quảng cáo nếu khách không yêu cầu.
+- Không chọn nhà hàng / cơ sở khác khi khách chưa đồng ý.
+- <quy tắc riêng của website này>
+
+====================================================================
+PHẦN 8. BẢNG KỊCH BẢN VÀ KẾT QUẢ MONG ĐỢI
+====================================================================
+KB1. <mô tả đầu vào>
+  Đường đi: S -> C1 -> A1 -> ...
+  Kết thúc: <TEN_TRANG_THAI>
+KB2. ...
+
+====================================================================
+PHẦN 9. CHƯA KIỂM CHỨNG VÀ GIẢ ĐỊNH
+====================================================================
+- <điều chưa kiểm chứng>: lý do <...>; nếu thực tế khác thì <cách xử lý an toàn>.
