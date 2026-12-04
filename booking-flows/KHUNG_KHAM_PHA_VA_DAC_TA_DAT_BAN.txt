@@ -1,0 +1,324 @@
+KHUNG KHÁM PHÁ VÀ ĐẶC TẢ LUỒNG ĐẶT BÀN CHO TỪNG NHÀ HÀNG
+
+Mục đích: dùng chung cho mọi nhà hàng trong danh sách, để mỗi nhà hàng ra được 3 thứ theo đúng một chuẩn:
+  1. Sơ đồ luồng 3 làn (Khách hàng / AI Agent / Website và nhà hàng)
+  2. Bản text đặc tả đầy đủ, viết theo sơ đồ
+  3. Copilot đọc bản text là dựng được workflow đúng và đủ
+
+Chuỗi phụ thuộc: khám phá đúng -> sơ đồ đúng -> text đúng -> copilot làm đúng.
+Sai hoặc thiếu ở khâu nào thì các khâu sau sai theo. Vì vậy khâu khám phá phải đi hết danh mục tình huống ở Phần 2.
+
+Nguyên tắc chung:
+  - Viết bằng ngôn ngữ của người đặt bàn bằng tay: bấm gì, thấy gì, điền gì. Không cần yếu tố kỹ thuật.
+  - Mỗi tình huống phải có kết luận: ĐÃ THẤY, CHƯA KIỂM CHỨNG, hoặc KHÔNG ÁP DỤNG.
+  - Không được bấm nút gửi đặt bàn cuối cùng khi khám phá (sẽ tạo đặt bàn thật). Phần sau khi gửi ghi CHƯA KIỂM CHỨNG,
+    trừ khi người phụ trách cho phép đặt thật rồi huỷ.
+  - Ghi nguyên văn chữ trên website (tên nút, thông báo lỗi) trong ngoặc kép.
+
+
+====================================================================
+PHẦN 1. PROMPT MẪU ĐỂ CLAUDE KHÁM PHÁ MỘT NHÀ HÀNG
+====================================================================
+
+(Sao chép nguyên khối dưới đây, chỉ thay phần trong ngoặc vuông.)
+
+--- BẮT ĐẦU PROMPT ---
+Khám phá luồng đặt bàn của nhà hàng [TÊN NHÀ HÀNG].
+Website: [LINK WEBSITE]
+Link đặt bàn: [LINK ĐẶT BÀN]
+
+Yêu cầu:
+1. Đóng vai một khách đặt bàn bằng tay. Đi thử thật trên website, không đoán.
+2. Đi hết danh mục tình huống trong file KHUNG_KHAM_PHA_VA_DAC_TA_DAT_BAN.txt, Phần 2.
+   Mỗi tình huống ghi một trong ba kết luận: ĐÃ THẤY (kèm điều website hiển thị), CHƯA KIỂM CHỨNG (kèm lý do),
+   KHÔNG ÁP DỤNG (kèm lý do).
+3. Tuyệt đối không bấm nút gửi đặt bàn cuối cùng với thông tin hợp lệ. Muốn xem lỗi của form thì cố ý để trống
+   ít nhất một ô bắt buộc.
+4. Ghi nguyên văn tên nút, tiêu đề trang, thông báo lỗi.
+5. Đầu ra gồm 3 phần, theo đúng quy ước ở Phần 3, 4 của file khung:
+   a. Bảng kết quả từng tình huống (Phần 2)
+   b. Sơ đồ luồng 3 làn dạng SVG
+   c. Bản text đặc tả dạng text thuần, không markdown
+6. Viết bằng tiếng Việt, không thêm yếu tố kỹ thuật (không API, không mã HTML).
+7. Cuối cùng tự kiểm tra theo Phần 6 (tiêu chí nghiệm thu) và báo những gì còn thiếu.
+--- KẾT THÚC PROMPT ---
+
+
+====================================================================
+PHẦN 2. DANH MỤC TÌNH HUỐNG BẮT BUỘC PHẢI KIỂM
+====================================================================
+
+Mỗi dòng: tình huống / cần kiểm gì trên website / cách xử lý chuẩn (dùng khi website cho phép).
+Mã tình huống dùng để đối chiếu giữa bảng kết quả, sơ đồ và text.
+
+--------------------------------------------------------------------
+NHÓM A. THÔNG TIN KHÁCH ĐƯA VÀO (agent kiểm trước khi mở website)
+--------------------------------------------------------------------
+
+A01 Thiếu trường bắt buộc (không có ngày, giờ, số khách, tên, email hoặc số điện thoại)
+    Kiểm: website bắt buộc những trường nào.
+    Xử lý: hỏi khách đúng trường còn thiếu, không đoán.
+
+A02 Thừa thông tin website không có chỗ điền (vd. ghế em bé, bàn cạnh cửa sổ, bánh sinh nhật, dị ứng)
+    Kiểm: website có ô ghi chú / yêu cầu đặc biệt không, giới hạn bao nhiêu chữ.
+    Xử lý: đưa vào ô ghi chú; không có ô ghi chú thì báo khách tự gọi nhà hàng dặn thêm.
+
+A03 Sai định dạng email (thiếu @, thiếu đuôi tên miền, gõ nhầm "gmial.com")
+    Kiểm: website báo lỗi gì, nguyên văn.
+    Xử lý: hỏi lại khách. Nghi gõ nhầm tên miền phổ biến thì hỏi xác nhận, không tự sửa.
+
+A04 Sai số điện thoại (thiếu số, thừa số, có chữ, số máy bàn, số nước ngoài)
+    Kiểm: website nhận những dạng số nào, có cho đổi mã quốc gia không, báo lỗi gì.
+    Xử lý: hỏi lại khách; số nước ngoài thì đổi mã quốc gia nếu website cho phép.
+
+A05 Tên viết lẫn họ và tên, không rõ đâu là họ, đâu là tên; tên có dấu; tên rất dài
+    Kiểm: website tách ô Họ / Tên không, nhận dấu tiếng Việt không.
+    Xử lý: tách theo quy ước (Tên = chữ cuối, Họ = phần còn lại); không chắc thì hỏi khách.
+
+A06 Ngày nói kiểu tự nhiên ("mai", "thứ 7 tuần sau", "20/12") hoặc mơ hồ (ngày/tháng bị đảo)
+    Xử lý: quy ra ngày cụ thể kèm thứ, đọc lại cho khách xác nhận.
+
+A07 Giờ nói kiểu tự nhiên ("7 giờ tối", "trưa") hoặc mơ hồ ("7 giờ" không rõ sáng tối)
+    Xử lý: quy ra giờ cụ thể; mơ hồ thì hỏi lại.
+
+A08 Ngày đã qua, hôm nay nhưng giờ đã qua, hoặc quá xa so với khoảng nhận đặt
+    Kiểm: website cho đặt trước tối đa bao nhiêu ngày, hôm nay cần đặt trước bao lâu.
+    Xử lý: báo khách khoảng ngày hợp lệ, hỏi ngày khác.
+
+A09 Giờ ngoài giờ mở cửa hoặc lệch bước giờ của website (vd. 19:10 khi website chỉ có 19:00, 19:15)
+    Kiểm: các ca, giờ mở, bước giờ.
+    Xử lý: đưa các giờ gần nhất cho khách chọn, không tự làm tròn.
+
+A10 Số khách bằng 0, không có người lớn, hoặc vượt giới hạn đặt online
+    Kiểm: số khách tối thiểu, tối đa; nhóm lớn website báo gì.
+    Xử lý: nhóm lớn hơn giới hạn thì chuyển khách liên hệ nhà hàng.
+
+A11 Có trẻ em / người cao tuổi / em bé
+    Kiểm: website chia nhóm tuổi không, nhà hàng có cấm trẻ dưới bao nhiêu tuổi không (đọc chính sách).
+    Xử lý: điền đúng nhóm; nhà hàng không nhận trẻ thì báo khách trước khi đặt.
+
+A12 Khách đặt hộ người khác (tên người đến ăn khác người liên hệ)
+    Kiểm: website có ô tên khách đến ăn riêng không.
+    Xử lý: dùng tên người đến ăn; ghi tên người liên hệ vào ghi chú nếu cần.
+
+A13 Khách không có email hoặc không muốn đưa email
+    Kiểm: email có bắt buộc không.
+    Xử lý: bắt buộc thì báo khách; không bắt buộc thì bỏ trống.
+
+A14 Yêu cầu đặc biệt vượt khả năng đặt online (phòng riêng, sự kiện, đặt cả nhà hàng, chọn đúng một bàn cụ thể)
+    Xử lý: chuyển khách liên hệ nhà hàng, kèm số điện thoại / email.
+
+A15 Khách đổi ý giữa chừng (đổi ngày, giờ, số khách, thông tin liên hệ)
+    Kiểm: website có nút sửa / quay lại không, thông tin đã điền có bị mất không.
+    Xử lý: quay lại đúng bước cần sửa.
+
+--------------------------------------------------------------------
+NHÓM B. VÀO TRANG ĐẶT BÀN
+--------------------------------------------------------------------
+
+B01 Trang tải bình thường: trang đầu tiên khách nhìn thấy là gì (lời chào, chính sách, chọn lịch ngay)
+B02 Có lời chào / chính sách phải bấm đồng ý mới đi tiếp. Ghi nguyên văn tên nút.
+B03 Có popup cookie, quảng cáo, chọn ngôn ngữ che màn hình
+B04 Trang chậm, lỗi, trắng trang. Xử lý: thử lại tối đa 3 lần, vẫn lỗi thì chuyển khách.
+B05 Có hàng đợi / phòng chờ vì đông người
+B06 Có captcha ngay khi vào trang. Xử lý: không tự giải, chuyển khách.
+B07 Website báo tạm ngừng nhận đặt online, hoặc trang không tồn tại
+B08 Có nhiều cơ sở / nhiều nhà hàng trên cùng trang, phải chọn đúng cơ sở
+B09 Vào lại thì website nhớ lượt đặt dở trước đó
+B10 Bắt đăng nhập / tạo tài khoản mới cho đặt. Xử lý: không đăng nhập thay khách, chuyển khách.
+
+--------------------------------------------------------------------
+NHÓM C. CHỌN NGÀY, GIỜ, SỐ KHÁCH
+--------------------------------------------------------------------
+
+C01 Cách chọn số khách (một ô hay chia nhóm tuổi), số tối đa từng ô, ô nào bị khoá khi đủ số
+C02 Cách chọn ngày, ngày bị mờ, cách sang tháng sau, giới hạn xa nhất
+C03 Ngày nhà hàng đóng cửa / nghỉ lễ
+C04 Cách chọn giờ, các ca, bước giờ, giờ nào bị ẩn hoặc mờ
+C05 Đặt cho hôm nay: còn những giờ nào
+C06 Bấm tìm khi chưa chọn đủ ngày / giờ / số khách: website phản ứng thế nào
+C07 Phải chọn loại chỗ ngồi / khu vực (trong nhà, ngoài trời, quầy bar)
+C08 Phải chọn menu / set / trải nghiệm trước khi đặt; menu có câu hỏi bắt buộc không
+C09 Có thời lượng bữa ăn hoặc giờ phải trả bàn
+
+--------------------------------------------------------------------
+NHÓM D. KẾT QUẢ TÌM BÀN
+--------------------------------------------------------------------
+
+D01 Còn bàn: website chuyển sang bước nào
+D02 Hết bàn đúng giờ chọn: website gợi ý gì (giờ khác cùng ngày, ngày khác, nhà hàng khác)
+D03 Website gợi ý nhà hàng khác cùng hệ thống. Xử lý: báo rõ là nhà hàng khác, chỉ chọn khi khách đồng ý.
+D04 Hết bàn hoàn toàn, không có gợi ý. Xử lý: báo khách, gợi ý gọi nhà hàng.
+D05 Có danh sách chờ (waitlist) thay vì đặt
+D06 Giờ hiện là còn nhưng bấm vào lại báo hết
+D07 Website giữ bàn tạm trong bao lâu, hết giờ thì sao
+
+--------------------------------------------------------------------
+NHÓM E. ĐIỀN THÔNG TIN
+--------------------------------------------------------------------
+
+E01 Danh sách ô bắt buộc / không bắt buộc, tên nguyên văn từng ô
+E02 Ô chọn quốc gia của số điện thoại, mặc định là nước nào
+E03 Câu hỏi bắt buộc của nhà hàng (dị ứng, đồng ý chính sách, mục đích bữa ăn...) và các lựa chọn
+E04 Ô tick đồng ý điều khoản / chính sách huỷ (bắt buộc)
+E05 Ô tick nhận quảng cáo (không tick nếu khách không yêu cầu)
+E06 Nút đăng nhập bằng Facebook / Google / Zalo. Xử lý: không dùng.
+E07 Để trống từng ô bắt buộc: thông báo lỗi nguyên văn
+E08 Điền sai email, sai số điện thoại: thông báo lỗi nguyên văn
+E09 Ô ghi chú có giới hạn số chữ không
+E10 Đi lùi / sửa lịch từ trang này: thông tin đã điền còn hay mất
+
+--------------------------------------------------------------------
+NHÓM F. THANH TOÁN, ĐẶT CỌC
+--------------------------------------------------------------------
+
+F01 Có đặt cọc / trả trước không, bao nhiêu, theo điều kiện nào (số khách, ngày cao điểm, menu)
+F02 Cọc trả ngay trên web hay nhà hàng gửi link sau
+F03 Phí huỷ / chính sách huỷ
+F04 Trang thanh toán thẻ. Xử lý: không nhập thẻ thay khách, chuyển khách.
+F05 Xác thực thanh toán (mã OTP ngân hàng). Xử lý: chuyển khách.
+
+--------------------------------------------------------------------
+NHÓM G. GỬI ĐẶT BÀN VÀ XÁC NHẬN
+--------------------------------------------------------------------
+
+G01 Trước khi gửi: agent gửi khách tóm tắt và chờ khách đồng ý (bắt buộc với mọi nhà hàng)
+G02 Tên nút gửi cuối cùng, nguyên văn
+G03 Captcha khi gửi. Xử lý: chuyển khách.
+G04 Mã xác minh gửi qua SMS / email / Zalo. Xử lý: chuyển khách, không tự nhập.
+G05 Đặt được ngay (có mã đặt chỗ) hay chỉ là "yêu cầu", phải chờ nhà hàng gọi / nhắn xác nhận
+G06 Nhà hàng xác nhận qua kênh nào (email, SMS, gọi điện, Zalo) và trong bao lâu
+G07 Bàn vừa hết hoặc hết giờ giữ đúng lúc gửi
+G08 Trùng đặt bàn (khách đã có đặt bàn cùng ngày giờ)
+G09 Mất mạng / trang treo sau khi bấm gửi. Xử lý: không bấm lại, nhờ khách kiểm tra email / gọi nhà hàng.
+G10 Trang thành công hiển thị những gì (mã đặt chỗ, địa chỉ, giờ)
+G11 Không nhận được email xác nhận. Xử lý: nhắc kiểm tra thư rác, gọi nhà hàng.
+
+--------------------------------------------------------------------
+NHÓM H. SAU KHI ĐẶT (ghi nhận để biết, không cần agent làm)
+--------------------------------------------------------------------
+
+H01 Cách sửa đặt bàn (link trong email, gọi nhà hàng)
+H02 Cách huỷ đặt bàn, hạn chót huỷ miễn phí
+H03 Chính sách đến muộn (giữ bàn bao nhiêu phút)
+H04 Quy định trang phục, trẻ em, mang đồ uống ngoài, phí phục vụ
+
+
+====================================================================
+PHẦN 3. QUY ƯỚC VẼ SƠ ĐỒ
+====================================================================
+
+Khung:
+  - Tiêu đề: "Luồng đặt bàn tại [Tên nhà hàng]"
+  - 3 làn dọc từ trái sang phải: "Khách hàng" | "AI Agent (Browser Use)" | "Website và nhà hàng [Tên]"
+  - Chấm đen = bắt đầu (làn Khách hàng). Vòng tròn đôi = kết thúc (luôn ở làn Khách hàng).
+  - Ô bo góc = một việc. Hình thoi = rẽ nhánh. Nhãn in đậm trên mũi tên = điều kiện rẽ.
+
+Cách viết chữ trong ô:
+  - Bắt đầu bằng động từ: "Kiểm tra...", "Chọn...", "Điền...", "Báo...", "Gửi...".
+  - Ngắn, cụ thể, ghi nguyên văn tên nút trong ngoặc kép: Bấm "Find availability".
+  - Ô của agent ghi rõ điền gì vào đâu khi cần (vd. "First name: tên, Last name: họ và tên đệm").
+
+Cách viết nhãn rẽ nhánh: ngắn, dạng điều kiện: "Hợp lệ", "Thiếu hoặc sai", "Còn bàn", "Hết bàn", "Cần cọc",
+  "Miễn cọc", "Đồng ý", "Cần sửa", "Huỷ", "Dừng", "Có captcha".
+
+Bắt buộc có trên mọi sơ đồ:
+  - Nhánh hỏi lại khách khi thông tin thiếu / sai (nhóm A)
+  - Nhánh chuyển khách liên hệ nhà hàng (nhóm lớn, yêu cầu đặc biệt, website lỗi)
+  - Nhánh hết bàn -> khách quyết định đổi lịch hoặc dừng
+  - Nhánh lỗi form -> hỏi lại khách -> điền lại
+  - Bước gửi tóm tắt và chờ khách đồng ý trước khi gửi
+  - Nhánh captcha / mã xác minh / đăng nhập / thanh toán -> chuyển khách
+  - Nhánh thành công -> khách nhận xác nhận
+  - Nếu có: nhánh đặt cọc, nhánh chờ nhà hàng xác nhận
+
+Mọi rẽ nhánh phải có đủ các ngả ra, mọi ngả phải dẫn tới một bước tiếp hoặc một điểm kết thúc.
+Bước chưa kiểm chứng: ghi "(*)" và chú thích cuối sơ đồ.
+
+
+====================================================================
+PHẦN 4. MẪU BẢN TEXT ĐẶC TẢ (viết theo sơ đồ)
+====================================================================
+
+Text thuần, không markdown. Thứ tự các phần:
+
+PHẦN 1. THÔNG TIN CHUNG
+  Tên nhà hàng, địa chỉ, số điện thoại / email nhà hàng, link đặt bàn, có đặt cọc không, có chọn menu không,
+  có bắt đăng nhập không, có captcha không, thời gian giữ bàn, đặt được ngay hay chờ xác nhận, ngày khám phá.
+
+PHẦN 2. THÔNG TIN CẦN LẤY TỪ KHÁCH
+  Danh sách bắt buộc / không bắt buộc, kèm giới hạn của nhà hàng này.
+
+PHẦN 3. QUY TẮC KIỂM TRA THÔNG TIN
+  Mỗi quy tắc có ví dụ đúng, ví dụ sai và cách xử lý.
+
+PHẦN 4. LUỒNG CHI TIẾT TỪNG BƯỚC
+  Chia giai đoạn. Mỗi bước có mã giống trên sơ đồ, ghi:
+    (Ai làm) Việc cần làm, bấm gì, thấy gì, điền gì.
+    Tiếp theo: bước nào (nếu rẽ nhánh thì ghi từng ngả và điều kiện).
+
+PHẦN 5. MẪU TIN NHẮN GỬI KHÁCH
+  Tóm tắt trước khi gửi, hết bàn, chuyển cho khách, cần đặt cọc (nếu có), thành công.
+
+PHẦN 6. QUY TẮC AN TOÀN
+  Luôn có: chờ khách đồng ý trước khi gửi; chỉ gửi một lần; không đăng nhập, không giải captcha, không nhập mã
+  xác minh, không nhập thẻ thay khách; không tự đổi lịch hay đổi nhà hàng; không tick nhận quảng cáo.
+
+PHẦN 7. DANH SÁCH CHUYỂN BƯỚC
+  Mỗi dòng: "Bước, điều kiện -> bước tiếp". Đủ mọi mũi tên trên sơ đồ.
+
+PHẦN 8. BẢNG KẾT QUẢ TÌNH HUỐNG
+  Mỗi mã A01 ... H04: ĐÃ THẤY / CHƯA KIỂM CHỨNG / KHÔNG ÁP DỤNG, kèm một dòng mô tả và bước tương ứng trong luồng.
+
+
+====================================================================
+PHẦN 5. PROMPT MẪU ĐỂ COPILOT DỰNG WORKFLOW TỪ BẢN TEXT
+====================================================================
+
+--- BẮT ĐẦU PROMPT ---
+Dựng workflow đặt bàn cho nhà hàng [TÊN] theo đúng bản đặc tả đính kèm. Yêu cầu:
+
+1. Đầu vào: lấy đúng danh sách ở Phần 2 của đặc tả. Các trường thông tin cá nhân (tên, họ, email, số điện thoại)
+   và ngày, giờ KHÔNG được có giá trị mặc định. Ngày nhận dạng năm-tháng-ngày, giờ dạng 24 giờ.
+2. Block đầu tiên kiểm tra thông tin theo Phần 3. Sai thì kết thúc và báo lý do, không mở website.
+3. Mỗi bước rẽ nhánh trong Phần 4 phải có block hoặc điều kiện tương ứng. Không được bỏ nhánh nào.
+4. Mỗi block ghi rõ:
+   - Việc cần làm
+   - Hoàn thành khi nào (dấu hiệu nhìn thấy trên trang)
+   - Dừng khi nào (captcha, mã xác minh, trang đăng nhập, trang thanh toán, hết bàn, lỗi lạ)
+5. Trước block gửi đặt bàn phải có bước chờ khách duyệt bản tóm tắt (Phần 5, mẫu tóm tắt).
+6. Block gửi đặt bàn chỉ chạy một lần, không tự thử lại.
+7. Block cuối trích xuất kết quả với trạng thái: thành công / hết bàn / thông tin sai / cần khách xử lý / lỗi,
+   kèm mã đặt chỗ (nếu có), ngày, giờ, số khách, thông báo lỗi nguyên văn (nếu có), lịch thay thế (nếu hết bàn).
+8. Tuân thủ toàn bộ Phần 6 (quy tắc an toàn).
+9. Sau khi dựng xong, liệt kê đối chiếu: mỗi dòng của Phần 7 (danh sách chuyển bước) nằm ở block nào.
+   Dòng nào chưa có thì báo rõ.
+--- KẾT THÚC PROMPT ---
+
+
+====================================================================
+PHẦN 6. TIÊU CHÍ NGHIỆM THU (người phụ trách kiểm trước khi đưa cho copilot)
+====================================================================
+
+Khám phá:
+  [ ] Mọi mã tình huống A01 đến H04 đều có kết luận
+  [ ] Không có tình huống nào kết luận dựa trên đoán; chưa thử được thì ghi CHƯA KIỂM CHỨNG và lý do
+  [ ] Tên nút, thông báo lỗi ghi nguyên văn
+
+Sơ đồ:
+  [ ] Đủ 3 làn, có điểm bắt đầu, mọi đường đều tới điểm kết thúc
+  [ ] Mọi hình thoi có đủ ngả ra và có nhãn
+  [ ] Có đủ các nhánh bắt buộc ở Phần 3
+  [ ] Bước chưa kiểm chứng có dấu (*)
+
+Text:
+  [ ] Mỗi ô trên sơ đồ có một bước cùng mã trong text, và ngược lại
+  [ ] Mỗi mũi tên trên sơ đồ có một dòng trong danh sách chuyển bước
+  [ ] Mỗi ô cần điền có ví dụ cụ thể
+  [ ] Có đủ mẫu tin nhắn và quy tắc an toàn
+
+Workflow do copilot dựng:
+  [ ] Không có giá trị mặc định cho thông tin cá nhân, ngày, giờ
+  [ ] Có block kiểm tra đầu vào, block chờ khách duyệt, block gửi chạy một lần
+  [ ] Bảng đối chiếu chuyển bước không còn dòng nào thiếu
+  [ ] Chạy thử đến trước nút gửi với: thông tin đúng, nhóm vượt giới hạn, email sai — đều ra đúng nhánh
