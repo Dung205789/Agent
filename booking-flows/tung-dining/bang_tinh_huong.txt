@@ -1,0 +1,45 @@
+BẢNG TÌNH HUỐNG - T.U.N.G DINING (HÀ NỘI) - TABLECHECK TIẾNG VIỆT
+Link: https://www.tablecheck.com/vi/tung-dining/reserve/landing
+Dò ngày 04/12/2026 trên trình duyệt cloud. Không gửi đặt bàn thật; các lần giữ bàn thử để tự hết hạn.
+
+LÝ DO CHỌN (so với 15 nhà hàng HIGH khác trên TableCheck, dò cùng ngày):
+- T.U.N.G: không chọn menu, không trả tiền online; thêm 2 câu hỏi bắt buộc; cọc do nhà hàng liên hệ sau. DỄ NHẤT.
+- Phải chọn menu / trả trước online: ONVIT, Tales by Chapter, The Temptation, LAVA, NÔM, Aiii, Lamai Garden.
+- Phải chọn menu (không trả trước): Hispania, Tingara, Terra Mare (cọc qua email từ 6 khách).
+- Cọc qua email mọi đặt bàn: La Maison 1888 (1.000.000đ/khách), Tingara (2.000.000đ/khách).
+- FUME: bắt chọn "loại dịch vụ". Yazawa Hanoi: bắt đăng nhập tài khoản TableCheck.
+
+TRẠNG THÁI ĐÃ THẤY
+1. Trang chọn lịch, bảng "Chính sách đặt chỗ" mở sẵn, nút "Xác nhận và tiếp tục" (phải bấm mới chọn được ngày).
+   Nội dung chính sách (tiếng Anh): 2 cơ sở 2C Quang Trung và 126 Trieu Viet Vuong, địa chỉ ghi trong email xác nhận;
+   không nhận dị ứng hải sản / giáp xác, không lactose, không gluten, ăn chay; dị ứng khác liên hệ
+   reservations@tungdining.com, +84 85 993 3970; cọc bắt buộc mọi đặt bàn, "Our CRM will contact you directly for
+   the deposit method"; không nhận trẻ dưới 12 tuổi; nhóm 9 khách trở lên liên hệ trực tiếp; đặt bàn chỉ thành công
+   khi nhận xác nhận qua tin nhắn hoặc email.
+2. Bảng "Khách": "Người lớn" (1-8), "Trẻ em" (12 xuống). Tổng tối đa 8. Hết chỗ trong tổng thì ô kia bị khoá.
+3. Lịch "Chọn một ngày": đặt được tới khoảng tháng 8/2027. Đóng cửa thứ Hai, và một số ngày lễ
+   (01/01, 05/02, 09-10/02 Tết, 03/05/2027).
+4. Giờ: 18:00 đến 20:30, cách 15 phút (chỉ bữa tối). Hôm nay lúc 10:40 vẫn chọn được 18:00.
+5. Còn bàn: vào thẳng "Hoàn tất việc đặt chỗ", giữ 5 phút ("Chúng tôi sẽ giữ bảng này trong 04:57 phút").
+6. Không có sẵn (8 khách thứ Tư 9/12 19:00): "Không có sẵn cho thời gian bạn đã chọn, xem các tùy chọn thay thế bên
+   dưới." / "Các ngày khác có sẵn" / "T7 26 Thg 12" 18:30 18:45 19:00 19:15 19:30 / "Hiển thị ngày sau 28 Thg 12".
+   Bấm một giờ gợi ý -> vào thẳng trang giữ bàn với ngày giờ đó.
+7. Form: "Tên", "Họ", "Email", "Số điện thoại" (bắt buộc); "Câu hỏi #1" (bắt buộc, ô chữ):
+   "Kindly let us know your dietary restrictions."; "Câu hỏi #2" (bắt buộc, ô tick): "I acknowledge that T.U.N.G
+   dining has two locations and confirm that I will check and verify my reservation address in the booking
+   confirmation email."; "Yêu cầu" (không bắt buộc); "Nhận mời chào ưu đãi..." (không tick sẵn). Không có ô mục đích.
+   Lỗi khi để trống: "Tên là bắt buộc", "Họ là bắt buộc", "Email thì cần thiết", "Số điện thoại là bắt buộc",
+   "Vui lòng điền vào khu vực này" (câu 1), "Vui lòng chọn tùy chọn này" (câu 2).
+   Nút cuối "Xác nhận đặt chỗ". "Chỉnh sửa", quay lại, hết giờ giữ bàn: cùng nền tảng với Reflections.
+
+TÌNH HUỐNG RIÊNG CỦA T.U.N.G
+T1 Trẻ em: website CHO chọn trẻ em (thử 2 người lớn + 1 trẻ em vẫn còn bàn) nhưng chính sách không nhận dưới 12 tuổi.
+   -> Agent báo khách, không đặt kèm trẻ dưới 12. ĐÃ THẤY.
+T2 Dị ứng hải sản, không lactose, không gluten, ăn chay -> nhà hàng không phục vụ; báo khách, chuyển liên hệ. ĐÃ THẤY (chính sách).
+T3 Dị ứng khác -> chính sách yêu cầu liên hệ trước khi đặt; agent ghi vào Câu hỏi #1 và nhắc khách liên hệ. ĐÃ THẤY (chính sách).
+T4 9 khách trở lên -> không chọn được (tối đa 8), chuyển liên hệ. ĐÃ THẤY.
+T5 Thứ Hai / ngày lễ -> ngày mờ. ĐÃ THẤY.
+T6 Cọc -> nhà hàng tự liên hệ sau khi nhận đặt bàn. CHƯA KIỂM CHỨNG (cách liên hệ, số tiền, hạn chuyển).
+T7 Hai cơ sở -> địa chỉ chỉ biết qua email xác nhận. CHƯA KIỂM CHỨNG.
+T8 Trang sau khi gửi, mã đặt chỗ, email, SMS -> CHƯA KIỂM CHỨNG.
+T9 Captcha, đăng nhập -> không gặp; không dùng Facebook / Google.

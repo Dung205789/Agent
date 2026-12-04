@@ -1,0 +1,73 @@
+DỰNG WORKFLOW ĐẶT BÀN - T.U.N.G DINING (HÀ NỘI), TABLECHECK TIẾNG VIỆT
+Link: https://www.tablecheck.com/vi/tung-dining/reserve/landing
+Liên hệ: (+84) 85 993 3970, reservations@tungdining.com. 2 cơ sở: 2C Quang Trung, 126 Triệu Việt Vương.
+Không chọn menu, không trả tiền online. Cọc bắt buộc, nhà hàng tự liên hệ sau. Giữ bàn 5 phút (tính giờ thật).
+
+== CÁCH DỰNG ==
+- Dựng thẳng vào workflow, không in lại kế hoạch. Dựng 3 đợt: (1) bước 1-13, (2) bước 14-20, (3) bước 21-28 + cài đặt.
+- Mỗi điểm rẽ = Conditional. Mỗi chỗ hỏi khách = Human Interaction. Mỗi kết thúc = Terminate đúng tên trạng thái.
+- Tham số: tên, họ, email, số di động, ngày (YYYY-MM-DD), giờ (HH:MM), số người lớn KHÔNG có mặc định.
+  Dị ứng mặc định "None". Yêu cầu mặc định trống.
+- Cài đặt: Automatic retry TẮT. Hand Off bật hết, kể cả Confirm before the final submit. Questions per run 3.
+  Wait for the user 4 phút. Max Run Time 30 phút. Fresh session.
+
+== KIỂM TRA TRƯỚC KHI MỞ WEB (Text Prompt) ==
+- Đủ ngày, giờ, số người lớn (>=1), tên, họ, email, số di động.
+- Ngày: không phải thứ Hai. Giờ: 18:00-20:30, bước 15 phút (chỉ bữa tối).
+- Email có tên miền đầy đủ (sai: test@gmail, abc@). Số di động VN (sai: 0283823499, 091234567, 09abc).
+- Có trẻ dưới 12 tuổi -> báo khách nhà hàng không nhận, hỏi lại.
+- Dị ứng hải sản / giáp xác, không lactose, không gluten, ăn chay -> báo khách nhà hàng không phục vụ, chuyển liên hệ.
+- 9 khách trở lên, phòng riêng, sự kiện -> chuyển liên hệ nhà hàng.
+
+== CÁC BƯỚC ==
+1. kiem_tra (Text Prompt) -> Conditional: sai/thiếu -> 2; cần liên hệ riêng -> 3; hợp lệ -> 4
+2. hoi_bo_sung (Human) -> quay lại 1
+3. bao_lien_he (Human: gửi số, email nhà hàng) -> Terminate CHUYEN_LIEN_HE_NHA_HANG
+4. mo_trang (Go to URL)
+5. kiem_trang (Extraction) -> Conditional: lỗi/captcha -> 6; thấy "T.U.N.G dining" -> 7
+6. tai_lai (Loop tối đa 3, chờ 2/5/10 giây) -> vẫn lỗi: Human gửi khách link + ảnh -> Terminate LOI_WEBSITE
+7. Browser Action: nếu thấy bảng "Chính sách đặt chỗ", bấm "Xác nhận và tiếp tục"
+8. chon_lich (Browser Task):
+   - Bấm "2 Khách" -> "Trẻ em" để 0 -> chọn "Người lớn" -> "Xác nhận".
+   - Bấm ô ngày -> lịch "Chọn một ngày" (mũi tên phải sang tháng sau; ngày mờ là ngày đóng cửa) -> bấm ngày.
+   - Bấm "Chọn thời gian" -> chọn giờ -> bấm "Tìm bàn".
+   Xong khi: thấy "Hoàn tất việc đặt chỗ" hoặc "Không có sẵn...". Ngày mờ -> 2.
+9. ket_qua_tim (Extraction) -> Conditional: "Không có sẵn cho thời gian bạn đã chọn..." -> 10; "Hoàn tất việc đặt chỗ" -> 14
+10. doc_lua_chon (Extraction "Các ngày khác có sẵn": mỗi ngày kèm các giờ; nếu ít thì bấm "Hiển thị ngày sau..." 1 lần)
+11. dua_lua_chon (Human) -> Conditional: chọn giờ gợi ý -> 12; lịch khác -> 8; dừng -> 13
+12. bam_gio_goi_y (Browser Action: bấm đúng giờ dưới đúng ngày khách chọn) -> 9
+13. Terminate HET_BAN
+14. Ghi giờ thật vào trang. doi_chieu (AI Validation: "Chi tiết Đặt bàn" khớp ngày, giờ, số khách?) -> khớp: 15; lệch: 19
+15. dien_form (Browser Task): "Tên", "Họ", "Email", "Số điện thoại" (giữ cờ Việt Nam);
+    "Câu hỏi #1" (Kindly let us know your dietary restrictions.): ghi dị ứng bằng tiếng Anh, không có thì "None";
+    tick "Câu hỏi #2" (I acknowledge that T.U.N.G dining has two locations...); "Yêu cầu" nếu có.
+    Không tick "Nhận mời chào ưu đãi...". Không bấm Facebook/Google. Chữ đỏ dưới ô -> 20.
+16. tom_tat (Extraction) -> khach_duyet (Human: tóm tắt + "nhà hàng có 2 cơ sở, địa chỉ ghi trong email xác nhận;
+    cọc bắt buộc, nhà hàng sẽ liên hệ; còn X phút giữ bàn, trả lời ĐỒNG Ý để gửi")
+17. Conditional: huỷ -> 18; sửa thông tin cá nhân -> 15; sửa ngày/giờ/số khách -> 19; đồng ý -> 21
+18. Terminate KHACH_HUY
+19. sua_lich (Browser Task): bấm "Chỉnh sửa" -> bảng "Chỉnh sửa Đặt chỗ" -> đổi -> "Tìm bàn" -> 9 (đồng hồ không reset)
+20. hoi_lai_loi (Human: đọc nguyên văn lỗi: "Tên là bắt buộc", "Email thì cần thiết", "Số điện thoại không hợp lệ",
+    "Vui lòng điền vào khu vực này", "Vui lòng chọn tùy chọn này"...) -> 15
+21. con_gio (Conditional): còn giờ -> 22; quá 5 phút hoặc thấy "Bạn có thể cố gắng hoàn tất đặt phòng..."
+    -> báo khách bàn có thể mất, vẫn gửi -> 22
+22. bam_gui (Browser Action): bấm "Xác nhận đặt chỗ" ĐÚNG MỘT LẦN, không thử lại, chờ tối đa 30 giây
+23. ket_qua_gui (Extraction) -> Conditional: chữ đỏ -> 20; captcha / mã / đăng nhập / treo -> 24; sang trang mới -> 25
+24. chuyen_khach (Human: không bấm lại, gửi link + ảnh + thông tin đã nhập) -> Terminate CHUYEN_KHACH_TU_LAM
+25. trang_moi (Extraction) -> Conditional: hết bàn -> 10; đã ghi nhận -> 26
+26. doc_xac_nhan (Extraction: mã đặt chỗ, ngày, giờ, số khách, trạng thái)
+27. bao_ket_qua (Human: gửi mã; nhắc chờ nhà hàng liên hệ cọc; chỉ coi là thành công khi có SMS/email xác nhận;
+    kiểm tra cơ sở nào trong email)
+28. Terminate CHO_NHA_HANG_XAC_NHAN (hoặc THANH_CONG nếu trang ghi đã xác nhận)
+Bước 25-28 chưa kiểm chứng: sửa lại theo những gì thấy khi chạy thử.
+
+== CHẠY THỬ (CÓ ĐẶT THẬT RỒI HUỶ) ==
+1. Chạy nhánh không gửi: email sai, 9 khách, có trẻ 8 tuổi, ăn chay, thứ Hai, khách huỷ ở bước duyệt, khách đổi giờ.
+2. Chạy happy path tới hết, bấm "Xác nhận đặt chỗ" thật MỘT lần:
+   - Dùng tên, email, số di động THẬT người test gửi (hỏi nếu chưa có). Không dùng thông tin bịa.
+   - 2 người lớn, cách hôm nay >= 3 ngày, không phải thứ Hai, 18:00. Câu hỏi #1: "None".
+     Ô "Yêu cầu": "Test booking to check our system, will cancel right away."
+3. Ghi nguyên văn trang sau khi gửi, mã đặt chỗ, email / SMS xác nhận, cơ sở được xếp, link huỷ; chụp màn hình.
+   Nếu nhà hàng liên hệ đòi cọc: KHÔNG chuyển tiền.
+4. Huỷ ngay qua link huỷ. Không huỷ được thì người test gọi (+84) 85 993 3970 hoặc email reservations@tungdining.com.
+5. Báo lại: các block, kịch bản đã chạy, kết quả, mã đặt chỗ đã huỷ.
