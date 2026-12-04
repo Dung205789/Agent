@@ -1,0 +1,36 @@
+Hãy dựng workflow đặt bàn cho <TÊN NHÀ HÀNG> theo đúng bản đặc tả đính kèm.
+
+Cách dựng:
+1. Đọc hết bản đặc tả trước khi mở website. Mở website chỉ để kiểm lại nhãn nút; nếu thấy khác đặc tả, ghi lại
+   chỗ khác và hỏi tôi, không tự đổi luồng.
+2. Mỗi điểm rẽ (mã bắt đầu bằng D) là một Conditional Block với đủ các ngả như đặc tả.
+3. Mỗi chỗ cần khách quyết định hoặc tự làm là một Human Interaction Block, dùng mẫu tin nhắn ở PHẦN 6.
+4. Mỗi điểm kết thúc (mã E) là một Terminate Block với đúng tên trạng thái trong đặc tả.
+5. Kiểm tra thông tin khách bằng Text Prompt Block trước khi mở website.
+6. Mỗi màn hình có nhiều khả năng: Extraction Block đọc trạng thái, rồi Conditional Block.
+7. Thao tác nhiều bước (chọn số khách, ngày, giờ, điền form) dùng Browser Task Block. Trong mô tả của mỗi block
+   ghi rõ "Xong khi ..." và "Dừng, báo lại khi ..." lấy từ đặc tả.
+8. Nút gửi cuối cùng "<NHÃN NÚT GỬI>" là một Browser Action Block riêng, đứng ngay sau Human Interaction Block
+   khách duyệt tóm tắt, không nằm trong vòng lặp, không thử lại.
+9. Các vòng quay lại (sửa thông tin, đổi giờ, sửa form) nối đúng về block như PHẦN 5.
+10. Tham số: không đặt giá trị mặc định cho họ tên, email, số điện thoại, ngày, giờ. Ngày nhận dạng YYYY-MM-DD.
+
+Cài đặt Workflow Settings:
+- Automatic retry: tắt.
+- Hand Off to the User: bật tất cả, gồm Confirm before the final submit. Questions per run: 3.
+- Wait for the user: <N - 1> phút (website giữ bàn <N> phút).
+- Note for the user: "<một câu giải thích cho khách>".
+- Max Run Time: 30 phút. Browser: Fresh session.
+
+Bảng ánh xạ gợi ý:
+<MÃ BƯỚC>  ->  <tên block>  (<loại block>)
+...
+
+Kiểm tra trước khi báo xong:
+- Đối chiếu từng dòng PHẦN 5 với workflow, liệt kê dòng nào chưa có block / nhánh tương ứng.
+- Chạy thử các kịch bản ở PHẦN 8 không cần gửi thật (thông tin sai, hết bàn, khách huỷ ở bước duyệt).
+  Không chạy kịch bản bấm gửi với thông tin thật.
+- Báo lại: danh sách block, các nhánh, kịch bản đã chạy thử và kết quả.
+
+=== BẢN ĐẶC TẢ ===
+<dán nội dung dac_ta.txt>
