@@ -1,0 +1,62 @@
+flowchart TD
+  S(("Bắt đầu")):::sys --> M["Hiện trang thông báo"]:::sys
+  M --> M1["Bấm Xác nhận và tiếp tục"]:::user
+  M1 --> L["Hiện form tìm bàn"]:::sys
+  L --> LC{"Thao tác?"}:::user
+  LC -- quay lại --> M
+  LC -- đổi nhà hàng --> V["Chọn Nineteen Buffet"]:::user --> ENDOUT(("Kết thúc: ra ngoài luồng")):::blk
+  LC -- tìm bàn --> G1
+
+  subgraph G["Chọn khách"]
+    G1["Mở hộp Khách"]:::user --> G2["Chọn {người_lớn}"]:::user --> G3["Chọn {người_già}"]:::user --> G4["Chọn {trẻ_em}"]:::user --> G5["Chọn {em_bé}"]:::user --> G6["Bấm Xác nhận"]:::user
+  end
+  subgraph D["Chọn ngày"]
+    D1["Mở lịch"]:::user --> D2["Chọn {ngày}"]:::user
+  end
+  subgraph T["Chọn giờ"]
+    T1["Mở danh sách giờ"]:::user --> T2["Chọn {giờ}"]:::user
+  end
+  G6 --> D1
+  D2 --> T1
+  T2 --> F["Bấm Tìm bàn"]:::user
+  F --> FV{"Có {giờ}?"}:::sys
+  FV -- không --> FE["Tô đỏ ô giờ"]:::err --> T1
+  FV -- có --> AV{"Còn bàn?"}:::sys
+
+  AV -- không --> NA["Hiện Không có sẵn"]:::err --> NAC{"Thao tác?"}:::user
+  NAC -- ngày sau --> NA2["Bấm Hiển thị ngày sau"]:::user --> NA
+  NAC -- chi nhánh khác --> NA3["Chọn giờ chi nhánh khác"]:::user --> ENDOUT
+  NAC -- quay lại --> L
+
+  AV -- có --> H["Giữ bàn 5 phút"]:::sys --> R["Hiện form đặt chỗ"]:::sys --> RC{"Cách nhập?"}:::user
+  RC -- Facebook --> FB["Đăng nhập Facebook"]:::blk --> ENDBLK(("Kết thúc: bị chặn")):::blk
+  RC -- Google --> GG["Đăng nhập Google"]:::blk --> ENDBLK
+  RC -- quay lại --> L
+  RC -- chỉnh sửa --> E["Hiện Chỉnh sửa Đặt chỗ"]:::sys --> G1
+  RC -- nhập tay --> P1
+
+  subgraph P["Thông tin khách"]
+    P1["Nhập {tên}"]:::user --> P2["Nhập {họ}"]:::user --> P3["Nhập {email}"]:::user --> P4["Chọn {mã_quốc_gia}"]:::user --> P5["Nhập {sđt}"]:::user
+  end
+  subgraph O["Chi tiết tùy chọn"]
+    O1["Chọn {mục_đích}"]:::user --> O2["Nhập {yêu_cầu}"]:::user --> O3["Chọn {nhận_ưu_đãi}"]:::user
+  end
+  P5 --> O1
+  O3 --> SB["Bấm Xác nhận đặt chỗ"]:::user
+  SB --> SV{"Hợp lệ?"}:::sys
+  SV -- trống hoặc sai --> SE["Hiện lỗi dưới ô"]:::err --> P1
+  SV -- có --> HX{"Hết 5 phút?"}:::sys
+  HX -- có --> HW["Cảnh báo bàn có thể hết"]:::sys --> SEND
+  HX -- không --> SEND["Gửi đặt chỗ"]:::sys
+  SEND --> SR{"Phản hồi?"}:::sys
+  SR -- lỗi mạng hoặc server --> SX["Hiện toast lỗi"]:::err --> SB
+  SR -- chưa gửi thật --> BL["Dừng: không gửi thật"]:::blk --> ENDBLK
+  BL -.-> OKP["Hiện xác nhận đặt chỗ"]:::inf --> ENDOK(("Kết thúc: thành công")):::ok
+
+  classDef user fill:#dbeafe,stroke:#2563eb,color:#111
+  classDef sys fill:#e5e7eb,stroke:#6b7280,color:#111
+  classDef err fill:#fecdd3,stroke:#e11d48,color:#111
+  classDef errInf fill:#fecdd3,stroke:#e11d48,color:#111,stroke-dasharray:5 5
+  classDef inf fill:#ffffff,stroke:#6b7280,color:#111,stroke-dasharray:5 5
+  classDef blk fill:#d6d3d1,stroke:#44403c,color:#111,stroke-dasharray:3 3
+  classDef ok fill:#bbf7d0,stroke:#16a34a,color:#111
