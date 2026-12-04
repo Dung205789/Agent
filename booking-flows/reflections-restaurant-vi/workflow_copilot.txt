@@ -1,3 +1,83 @@
+WORKFLOW ĐẶT BÀN REFLECTIONS RESTAURANT - YÊU CẦU DỰNG WORKFLOW VÀ ĐẶC TẢ (TEXT DUY NHẤT GỬI COPILOT)
+
+====================================================================
+PHẦN 0. YÊU CẦU CHO COPILOT
+====================================================================
+Hãy dựng workflow đặt bàn cho Reflections Restaurant (Caravelle Saigon) trên TableCheck, giao diện tiếng Việt,
+theo đúng bản đặc tả từ PHẦN 1 đến PHẦN 9 bên dưới.
+
+Cách dựng:
+1. Đọc hết bản đặc tả trước khi mở website. Mở website chỉ để kiểm lại nhãn nút; nếu thấy khác đặc tả, ghi lại
+   chỗ khác và hỏi tôi, không tự đổi luồng.
+2. Mỗi điểm rẽ (mã bắt đầu bằng D) là một Conditional Block với đủ các ngả như đặc tả.
+3. Mỗi chỗ cần khách quyết định hoặc tự làm là một Human Interaction Block, dùng mẫu tin nhắn ở PHẦN 6.
+4. Mỗi điểm kết thúc (E1 đến E6) là một Terminate Block với đúng tên trạng thái: CHUYEN_LIEN_HE_NHA_HANG,
+   LOI_WEBSITE, HET_BAN, KHACH_HUY, CHUYEN_KHACH_TU_LAM, THANH_CONG / CHO_NHA_HANG_XAC_NHAN.
+5. Kiểm tra thông tin khách bằng Text Prompt Block trước khi mở website (8 quy tắc ở PHẦN 3).
+6. Mỗi màn hình có nhiều khả năng: Extraction Block đọc trạng thái (dùng các "dấu hiệu" trong đặc tả), rồi Conditional Block.
+7. Thao tác nhiều bước (chọn số khách, ngày, giờ, điền form, sửa lịch) dùng Browser Task Block. Trong mô tả của mỗi
+   block ghi rõ "Xong khi ..." và "Dừng, báo lại khi ..." lấy từ đặc tả.
+8. Nút gửi cuối cùng "Xác nhận đặt chỗ" là một Browser Action Block riêng, đứng sau Human Interaction Block khách
+   duyệt tóm tắt và Conditional kiểm hạn giữ bàn, không nằm trong vòng lặp, không thử lại.
+9. Các vòng quay lại nối đúng như PHẦN 5: C2 -> A1, DC1 -> A5, DC3 -> A10, DC3 -> A12, A12 -> DW2, C6 -> A10,
+   DW4 -> A8, D4 -> A12.
+10. Tham số: không đặt giá trị mặc định cho tên, họ, email, số điện thoại, ngày, giờ. Ngày dạng YYYY-MM-DD,
+    giờ dạng HH:MM. Số người già, trẻ em, em bé mặc định 0. Mục đích, yêu cầu mặc định để trống.
+11. Ghi nhận giờ thật lúc vào trang "Hoàn tất việc đặt chỗ" để tính 5 phút giữ bàn; không tin đồng hồ trên trang.
+
+Cài đặt Workflow Settings:
+- Automatic retry: tắt.
+- Hand Off to the User: bật tất cả, gồm "Confirm before the final submit". Questions per run: 3.
+- Wait for the user: 4 phút (website giữ bàn 5 phút).
+- Note for the user: "Em đang đặt bàn Reflections giúp anh/chị. Website chỉ giữ bàn 5 phút, anh/chị vui lòng trả lời sớm."
+- Max Run Time: 30 phút. Browser: Fresh session. Không cho chạy chồng cho cùng một khách.
+
+Bảng ánh xạ gợi ý:
+A1, D1            ->  kiem_tra_thong_tin (Text Prompt) + thong_tin_hop_le (Conditional)
+C2                ->  hoi_bo_sung (Human Interaction) -> quay lại kiem_tra_thong_tin
+D2, C3, E1        ->  can_lien_he_rieng (Conditional) -> bao_lien_he_nha_hang (Human Interaction) -> Terminate CHUYEN_LIEN_HE_NHA_HANG
+A2                ->  mo_trang (Go to URL)
+DW1, A3, C4, E2   ->  trang_thai_trang_dau (Extraction) -> Conditional -> tai_lai (Loop tối đa 3: Wait + Go to URL)
+                      -> chuyen_khach_loi_web (Human Interaction) -> Terminate LOI_WEBSITE
+W1, A4            ->  qua_loi_chao (Browser Action: bấm "Xác nhận và tiếp tục")
+W2, A5, A6, A7    ->  chon_khach_ngay_gio (Browser Task)
+DW2               ->  ket_qua_tim_ban (Extraction) -> Conditional
+A8, C5, DC1, E3   ->  doc_lua_chon_khac (Extraction) -> dua_lua_chon (Human Interaction) -> Conditional
+                      -> quay lại chon_khach_ngay_gio / Terminate HET_BAN
+W3, A9, D4        ->  doc_chi_tiet_dat_ban (Extraction) + khop_yeu_cau (AI Validation) -> Conditional
+A10               ->  dien_form (Browser Task)
+A11, DC2, DC3, E4 ->  tom_tat (Extraction) -> khach_duyet (Human Interaction) -> Conditional (Huỷ / Cần sửa / Đồng ý)
+                      -> sua_gi (Conditional) ; Terminate KHACH_HUY
+A12               ->  sua_lich (Browser Task: "Chỉnh sửa" -> đổi -> "Tìm bàn") -> ket_qua_tim_ban
+D3, A13           ->  con_gio_giu_ban (Conditional) -> bao_het_gio (Human Interaction, chỉ thông báo)
+A14               ->  bam_gui_mot_lan (Browser Action)
+DW3               ->  ket_qua_gui (Extraction) -> Conditional
+A15, C6           ->  hoi_lai_loi_form (Human Interaction) -> quay lại dien_form
+A16, C7, E5       ->  chuyen_khach_sau_gui (Human Interaction) -> Terminate CHUYEN_KHACH_TU_LAM
+DW4               ->  trang_moi (Extraction) -> Conditional (Hết bàn -> doc_lua_chon_khac / Thành công / Chờ duyệt)
+W4, A17, C8, E6   ->  doc_xac_nhan (Extraction) -> bao_thanh_cong (Human Interaction) -> Terminate THANH_CONG hoặc CHO_NHA_HANG_XAC_NHAN
+
+Chạy thử sau khi dựng xong (CÓ BẤM ĐẶT BÀN THẬT):
+1. Đối chiếu từng dòng PHẦN 5 (54 chuyển bước) với workflow, liệt kê dòng nào chưa có block / nhánh tương ứng.
+2. Chạy các kịch bản không tới bước gửi ở PHẦN 8: KB2, KB3, KB5, KB7, KB9, KB10, KB12.
+3. Chạy KB1 (happy path) tới hết, BẤM "Xác nhận đặt chỗ" thật, đúng một lần:
+   - Dùng thông tin liên hệ thật của người test (tên, email, số di động người test cung cấp khi chạy).
+     Không dùng tên, email, số điện thoại bịa: nhà hàng sẽ giữ bàn và không liên lạc được ai.
+   - Chọn 2 người lớn, ngày còn cách hôm nay ít nhất 3 ngày, giờ ít khách (vd. 11:30 trưa ngày thường).
+   - Ghi vào ô "Yêu cầu": "Đặt thử để kiểm tra hệ thống, sẽ huỷ ngay."
+   - Khi Hand Off "Confirm before the final submit" hỏi, người test bấm đồng ý.
+4. Ngay sau khi gửi, ghi lại và báo tôi nguyên văn mọi thứ thấy được (đây là phần đặc tả đang CHƯA KIỂM CHỨNG):
+   - Trang sau khi bấm gửi: tiêu đề, dòng chữ chính, mã đặt chỗ, các nút; chụp màn hình.
+   - Đặt được ngay hay "chờ nhà hàng xác nhận".
+   - Có captcha / mã xác minh / bước nào khác không.
+   - Email xác nhận gửi tới người test: tiêu đề, nội dung chính, link sửa / huỷ.
+5. HUỶ NGAY đặt bàn thử: dùng nút / link huỷ trên trang xác nhận hoặc trong email. Ghi lại từng bước huỷ và thông báo
+   sau khi huỷ. Không huỷ được online thì báo người test gọi (028) 3823 4999 để huỷ, không để đặt bàn treo.
+6. Chỉ đặt thật MỘT lần cho cả đợt test. Gửi lỗi, treo hay không rõ kết quả thì không bấm lại; kiểm tra email
+   người test hoặc gọi nhà hàng trước khi thử lại.
+7. Sửa lại các bước W4, A17, DW3, DW4 trong workflow theo những gì thấy thật, rồi báo lại: danh sách block, các nhánh,
+   kịch bản đã chạy và kết quả, mã đặt chỗ đã huỷ.
+
 WORKFLOW ĐẶT BÀN - REFLECTIONS RESTAURANT (CARAVELLE SAIGON) TRÊN TABLECHECK, GIAO DIỆN TIẾNG VIỆT
 
 Tài liệu này mô tả đầy đủ luồng đặt bàn để copilot dựng workflow. Mọi bước, nhãn nút và thông báo đều đã
