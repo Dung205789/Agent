@@ -7,6 +7,13 @@ Hãy dựng workflow đặt bàn cho Reflections Restaurant (Caravelle Saigon) t
 theo đúng bản đặc tả từ PHẦN 1 đến PHẦN 9 bên dưới.
 
 Cách dựng:
+0. Workflow có khoảng 40 block, viết dài một lần sẽ bị cắt giữa chừng. Vì vậy:
+   - Không in lại toàn bộ kế hoạch block ra màn hình; dựng thẳng block vào workflow, mỗi block chỉ ghi 1 dòng tóm tắt.
+   - Dựng theo 3 đợt, xong đợt nào báo đợt đó rồi làm tiếp:
+       Đợt 1: Giai đoạn 1 đến 3 (A1 đến DC1, E1 đến E3).
+       Đợt 2: Giai đoạn 4 (W3 đến A12, E4).
+       Đợt 3: Giai đoạn 5 (D3 đến E6) và cài đặt Workflow Settings.
+   - Chỉ chạy thử sau khi cả 3 đợt xong và đã đối chiếu đủ 54 chuyển bước.
 1. Đọc hết bản đặc tả trước khi mở website. Mở website chỉ để kiểm lại nhãn nút; nếu thấy khác đặc tả, ghi lại
    chỗ khác và hỏi tôi, không tự đổi luồng.
 2. Mỗi điểm rẽ (mã bắt đầu bằng D) là một Conditional Block với đủ các ngả như đặc tả.
