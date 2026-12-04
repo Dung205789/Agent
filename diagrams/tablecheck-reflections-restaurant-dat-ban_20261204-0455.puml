@@ -1,0 +1,83 @@
+@startuml
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+title Đặt bàn – Reflections Restaurant (TableCheck)
+
+|Người dùng|
+start
+repeat
+  :Mở trang thông báo;
+  :Bấm "Xác nhận và tiếp tục";
+  |Hệ thống|
+  :Hiện form tìm bàn;
+  |Người dùng|
+repeat while (Quay lại?) is (có) not (không)
+
+if (Đổi nhà hàng?) then (có)
+  #lightgray:Sang Nineteen Buffet;
+  stop
+endif
+
+repeat
+  repeat
+    |Người dùng|
+    :Chọn {số_khách}, {ngày}, {giờ};
+    :Bấm "Tìm bàn";
+    |Hệ thống|
+  backward:Tô đỏ ô giờ;
+  repeat while (Thiếu {giờ}?) is (có) not (không)
+  :Kiểm tra bàn trống;
+  if (Còn bàn?) then (không)
+    :Hiện "Không có sẵn";
+    |Người dùng|
+    repeat
+      if (Thao tác?) then (Chi nhánh khác)
+        #lightgray:Sang Nineteen Buffet;
+        stop
+      else (khác)
+      endif
+    backward:Bấm "Hiển thị ngày sau";
+    repeat while (Xem ngày sau?) is (có) not (Quay lại)
+  else (có)
+    |Hệ thống|
+    :Giữ bàn 5 phút;
+    :Hiện form đặt chỗ;
+    |Người dùng|
+    switch (Cách nhập?)
+    case (Facebook)
+      #lightgray:Đăng nhập Facebook (bị chặn);
+      stop
+    case (Google)
+      #lightgray:Đăng nhập Google (bị chặn);
+      stop
+    case (Chỉnh sửa / Quay lại)
+      :Về form tìm bàn;
+    case (Nhập tay)
+      repeat
+        repeat
+          |Người dùng|
+          :Nhập {tên}, {họ}, {email}, {sđt};
+          :Chọn {mục_đích}, {yêu_cầu};
+          :Bấm "Xác nhận đặt chỗ";
+          |Hệ thống|
+        backward:Hiện lỗi dưới ô;
+        repeat while (Trống / sai định dạng?) is (có) not (không)
+        if (Hết 5 phút?) then (có)
+          :Cảnh báo bàn có thể hết;
+        else (không)
+        endif
+        :Gửi đặt chỗ;
+      backward:Toast lỗi "status: {mã}";
+      repeat while (Lỗi mạng / server?) is (có) not (không)
+      #lightgray:Không gửi thật (dừng);
+      -[dashed]->
+      :Hiện xác nhận (suy luận);
+      stop
+    endswitch
+  endif
+  |Người dùng|
+repeat while (Tìm lại?) is (có) not (rời trang)
+stop
+@enduml
