@@ -259,6 +259,9 @@ def render(data, lanes, lane_x, lane_w, nodes, height):
                 lx = max(min(p[0], q[0]) + 4, lx)
                 ly = p[1] - 6
             tw = len(e["label"]) * 6.5
+            lx = max(14, min(lx, W - 14 - tw))   # không cho nhãn tràn ra ngoài khung
+            if len(e["label"]) > 24:
+                print(f"Cảnh báo: nhãn dài, dễ đè hình: {e['from']} -> {e['to']} \"{e['label']}\" (nên dưới 24 ký tự)")
             for _ in range(6):
                 if any(abs(ly - b) < 14 and lx < a + bw and a < lx + tw for a, b, bt in labels for bw in [len(bt) * 6.5]):
                     ly += 15

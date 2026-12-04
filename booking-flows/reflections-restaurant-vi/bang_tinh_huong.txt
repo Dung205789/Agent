@@ -1,0 +1,143 @@
+BẢN ĐỒ TRẠNG THÁI VÀ BẢNG TÌNH HUỐNG
+Reflections Restaurant (Caravelle Saigon) - TableCheck - giao diện tiếng Việt
+Link: https://www.tablecheck.com/vi/reflections-restaurant/reserve/message
+Dò ngày 04/12/2026, khoảng 10:37 đến 10:45 giờ Việt Nam, trên trình duyệt cloud, 2 phiên song song.
+Không gửi đặt bàn thật nào. Mỗi lần giữ bàn thử đều để tự hết hạn sau 5 phút.
+Một số điểm lấy thêm từ lần dò bản tiếng Anh ngày 03/12/2026, ghi rõ "(bản tiếng Anh 03/12)".
+
+====================================================================
+PHẦN A. BẢN ĐỒ TRẠNG THÁI
+====================================================================
+
+TRẠNG THÁI 1: Trang lời chào
+Nhận ra bằng: tên "Reflections Restaurant" và đoạn chữ tiếng Anh "Dear Value Guest, Thank you for choosing our
+  brand and welcome come to Caravelle Family!..." (đoạn này không dịch sang tiếng Việt)
+Thấy gì: lời chào, dặn báo dị ứng / yêu cầu ăn uống, số (84) 28 3823 4999, email culinary@caravellehotel.com
+Nút: "Xác nhận và tiếp tục" -> Trạng thái 2
+Ghi chú: mỗi lần mở link mới hoặc tải lại trang đều quay về trạng thái này.
+
+TRẠNG THÁI 2: Trang chọn lịch
+Nhận ra bằng: 3 ô "2 Khách", ngày hôm nay (vd. "T6 4 Thg 12"), "Chọn thời gian" và nút "Tìm bàn"
+Ô số khách: mở bảng "Khách" có 4 ô chọn:
+  "Người lớn" (1 đến 15, không chọn được 0)
+  "Người già" (70 trở lên), "Trẻ em" (Tuổi 7 - 12), "Em bé" (6 xuống): 0 đến (15 trừ tổng các ô còn lại)
+  Nút "Xác nhận" đóng bảng. Tổng tối đa 15.
+Ô ngày: mở lịch "Chọn một ngày". Chọn được từ hôm nay đến 30 ngày sau (04/12/2026 đến 03/01/2027).
+  Ngày đã qua và ngày quá 30 ngày bị mờ. Mũi tên phải để sang tháng sau, chỉ sang được tới tháng có ngày cuối.
+Ô giờ: mở "Chọn thời gian", chia 2 nhóm:
+  "Bữa trưa": 11:00 đến 13:00 (hôm nay lúc 10:37 chỉ còn từ 11:15)
+  "Bữa tối": 17:30 đến 21:00
+  Cách nhau 15 phút.
+Nút: "Tìm bàn" -> Trạng thái 3 (còn bàn) hoặc Trạng thái 4 (không có sẵn).
+  Chưa chọn giờ mà bấm "Tìm bàn": không có gì xảy ra, không báo lỗi.
+
+TRẠNG THÁI 3: Trang điền thông tin (giữ bàn)
+Nhận ra bằng: dòng trên cùng "T6 4 Thg 12   19:00   2 Khách", dòng "Chúng tôi sẽ giữ bảng này trong 04:57 phút",
+  tiêu đề "Hoàn tất việc đặt chỗ"
+Thấy gì: nút "Facebook", "Google" (đăng nhập, không dùng); "Hoặc nhập thông tin chi tiết của bạn theo cách thủ công"
+Ô nhập (đều ghi "YÊU CẦU" = bắt buộc): "Tên", "Họ", "Email", "Số điện thoại" (cờ Việt Nam chọn sẵn, chữ mờ 0912 345 678)
+Khung "Chi tiết Đặt bàn": Reflections Restaurant, số khách, ngày (vd. "04 Thg 12 2026"), giờ, nút "Chỉnh sửa"
+Không bắt buộc: "Mục đích của chuyến viếng thăm" (ô chọn "Vui lòng chọn"), "Yêu cầu" (ô viết tự do, gõ 1200 ký tự
+  vẫn nhận), ô tick "Nhận mời chào ưu đãi từ Reflections Restaurant và nhóm các nhà hàng" (mặc định không tick)
+Nút cuối: "Xác nhận đặt chỗ" (KHÔNG bấm khi có thông tin hợp lệ)
+Nút quay lại (mũi tên góc trên trái) -> Trạng thái 2, giữ nguyên số khách / ngày / giờ đã chọn.
+Nút "Chỉnh sửa" -> Trạng thái 5.
+
+TRẠNG THÁI 4: Không có sẵn
+Nhận ra bằng: "Không có sẵn cho thời gian bạn đã chọn, xem các tùy chọn thay thế bên dưới."
+Thấy gì: "Các ngày khác có sẵn" kèm danh sách ngày / giờ còn bàn, hoặc
+  "Không tìm thấy tình trạng sẵn sàng nào khác trong khoảng thời gian từ 3 Thg 12 đến 24 Thg 12 ."
+Nút: "Hiển thị ngày sau 24 Thg 12" -> mở rộng khoảng tìm (lần sau tới 23 Thg 01)
+Bản tiếng Anh 03/12: có lúc gợi ý thêm nhà hàng khác cùng khách sạn (Nineteen Buffet).
+
+TRẠNG THÁI 5: Bảng "Chỉnh sửa Đặt chỗ"
+Nhận ra bằng: tiêu đề "Chỉnh sửa Đặt chỗ" trên bảng trượt ra ở trang điền thông tin
+Thấy gì: 3 ô số khách / ngày / giờ như Trạng thái 2 và nút "Tìm bàn"
+Nút: "Tìm bàn" -> quay lại Trạng thái 3 với lịch mới (đồng hồ giữ bàn chạy tiếp, không đặt lại 5 phút)
+  hoặc Trạng thái 4 nếu không có sẵn.
+
+TRẠNG THÁI 6: Hết giờ giữ bàn
+Nhận ra bằng: dòng đồng hồ đổi thành "Bạn có thể cố gắng hoàn tất đặt phòng của mình, nhưng nó có thể không còn nữa."
+Thấy gì: form vẫn như cũ, nút "Xác nhận đặt chỗ" vẫn bấm được.
+
+TRẠNG THÁI 7: Sau khi bấm "Xác nhận đặt chỗ" - CHƯA KIỂM CHỨNG (không gửi thật).
+
+====================================================================
+PHẦN B. BẢNG TÌNH HUỐNG
+====================================================================
+[Mã] Tình huống | Kết luận | Website hiển thị | Xử lý
+
+--- K. Thông tin khách (agent kiểm trước khi mở web) ---
+K1 Thiếu ngày / giờ / số khách / tên / họ / email / số điện thoại | ĐÃ THẤY | 4 ô đều ghi "YÊU CẦU"; để trống báo "Tên là bắt buộc", "Họ là bắt buộc", "Email thì cần thiết", "Số điện thoại là bắt buộc" | Hỏi khách đúng trường thiếu
+K2 Email sai (test@gmail, abc@) | ĐÃ THẤY | "địa chỉ email không hợp lệ" | Hỏi lại, không tự sửa
+K3 Email đúng (a@b.co) | ĐÃ THẤY | "Vui lòng kiểm tra email của bạn. Xác nhận đặt chỗ sẽ được gửi đến địa chỉ này." (lời nhắc, không phải lỗi) | Đi tiếp
+K4 Số máy bàn 0283823499 | ĐÃ THẤY | "Số điện thoại không hợp lệ" | Xin số di động
+K5 Số có chữ (09abc), thiếu số (091234567), quá dài (0912345678901234) | ĐÃ THẤY | "Số điện thoại không hợp lệ" | Hỏi lại
+K6 Số dạng +84912345678 | ĐÃ THẤY | không báo lỗi | Nhận
+K7 Số nước ngoài | CHƯA KIỂM CHỨNG | có danh sách 244 quốc gia ở ô cờ | Chọn đúng quốc gia rồi điền số
+K8 0 người lớn | ĐÃ THẤY | ô Người lớn không cho chọn 0 | Hỏi lại khách
+K9 Trên 15 khách | ĐÃ THẤY | không chọn được (tổng tối đa 15) | Chuyển liên hệ nhà hàng
+K10 11 đến 15 khách | ĐÃ THẤY | 11 khách: "Không có sẵn..." và không có ngày nào khác đến 23/01 | Chuyển liên hệ nhà hàng
+K11 10 khách | ĐÃ THẤY | còn bàn, vào trang giữ bàn | Đặt bình thường
+K12 Ngày đã qua / quá 30 ngày | ĐÃ THẤY | ngày bị mờ, không bấm được | Báo khoảng hợp lệ
+K13 Giờ ngoài ca (15:00, 22:00) hoặc lệch bước (19:10) | ĐÃ THẤY | không có trong danh sách giờ | Đưa giờ gần nhất cho khách chọn
+K14 Giờ hôm nay quá sát | ĐÃ THẤY | lúc 10:37 không còn 11:00, sớm nhất 11:15 | Báo khách giờ sớm nhất còn
+K15 Phòng riêng, sự kiện, chọn đúng bàn | KHÔNG ÁP DỤNG trên web | không có lựa chọn này | Chuyển liên hệ nhà hàng
+K16 Dị ứng, ghế trẻ em, bánh sinh nhật | ĐÃ THẤY | ô "Yêu cầu" viết tự do | Ghi vào "Yêu cầu"
+K17 Mục đích bữa ăn | ĐÃ THẤY | ô chọn có danh sách cố định (xem đặc tả) | Chọn mục gần nhất, không có thì để trống và ghi vào "Yêu cầu"
+K18 Ngày nói tự nhiên / mơ hồ | KHÔNG ÁP DỤNG cho web | | Agent quy ra ngày cụ thể kèm thứ, đọc lại cho khách
+
+--- V. Vào trang ---
+V1 Trang lời chào | ĐÃ THẤY | "Xác nhận và tiếp tục" | Bấm
+V2 Tải lại trang giữa chừng | ĐÃ THẤY | quay về trang lời chào, mất lựa chọn và form | Chọn lại từ đầu
+V3 Mở lại link khi đang giữ bàn | ĐÃ THẤY (bản tiếng Việt) | về lời chào rồi trang chọn lịch mặc định | Chọn lại từ đầu. Bản tiếng Anh 03/12 từng tự mở thẳng trang điền thông tin của lượt dở, nên vẫn phải đối chiếu lịch (D4)
+V4 Captcha / hàng đợi | CHƯA KIỂM CHỨNG | không gặp | Chuyển khách
+V5 Trang lỗi / ngừng nhận đặt | CHƯA KIỂM CHỨNG | không gặp | Tải lại 3 lần rồi chuyển khách
+V6 Bắt đăng nhập | KHÔNG ÁP DỤNG | không bắt buộc | Không dùng Facebook / Google
+
+--- L. Chọn lịch ---
+L1 Chọn số khách | ĐÃ THẤY | ô phụ giới hạn bởi tổng 15 | Đưa ô phụ về 0 trước
+L2 Chưa chọn giờ mà bấm "Tìm bàn" | ĐÃ THẤY | không có gì xảy ra | Chọn giờ trước
+L3 Sang tháng sau | ĐÃ THẤY | mũi tên phải, dừng ở tháng có ngày cuối |
+L4 Chọn menu / khu vực / câu hỏi bắt buộc | KHÔNG ÁP DỤNG | không có |
+
+--- T. Kết quả tìm bàn ---
+T1 Còn bàn | ĐÃ THẤY | vào thẳng trang điền thông tin, giữ 5 phút | Điền form
+T2 Không có sẵn, có ngày khác | ĐÃ THẤY (bản tiếng Anh 03/12) | danh sách ngày giờ khác | Gửi khách chọn
+T3 Không có sẵn, không có ngày khác | ĐÃ THẤY | "Không tìm thấy tình trạng sẵn sàng nào khác..." | Bấm "Hiển thị ngày sau..." một lần, vẫn không có thì báo khách
+T4 Gợi ý nhà hàng khác (Nineteen Buffet) | ĐÃ THẤY (bản tiếng Anh 03/12) | | Báo rõ là nhà hàng khác, chỉ chọn khi khách đồng ý
+T5 Hết giờ giữ bàn | ĐÃ THẤY | "Bạn có thể cố gắng hoàn tất đặt phòng của mình, nhưng nó có thể không còn nữa." nút gửi vẫn bấm được | Báo khách, vẫn gửi
+T6 Đồng hồ trên trang chạy chậm khi trình duyệt chạy ngầm | ĐÃ THẤY | đồng hồ hiển thị chậm hơn giờ thật | Tính 5 phút theo giờ thật từ lúc vào trang điền thông tin
+
+--- F. Form ---
+F1 Danh sách ô và lỗi | ĐÃ THẤY | xem K1 đến K6 |
+F2 Mã quốc gia mặc định | ĐÃ THẤY | cờ Việt Nam |
+F3 Ô "Yêu cầu" | ĐÃ THẤY | không thấy giới hạn chữ (1200 ký tự vẫn nhận) | Viết ngắn gọn
+F4 Ô nhận ưu đãi | ĐÃ THẤY | mặc định không tick | Không tick
+F5 Nút Facebook / Google | ĐÃ THẤY | bản tiếng Anh 03/12: Google chuyển sang trang đăng nhập Google | Không bấm
+F6 "Chỉnh sửa" | ĐÃ THẤY | bảng "Chỉnh sửa Đặt chỗ", tìm lại thì đồng hồ chạy tiếp | Dùng khi khách đổi lịch
+F7 Quay lại rồi "Tìm bàn" lại | ĐÃ THẤY | về trang điền thông tin, chữ đã gõ còn nguyên, đồng hồ chạy tiếp |
+
+--- C. Cọc / thanh toán ---
+C1 Cọc, trả trước | KHÔNG ÁP DỤNG | không thấy ở bất kỳ bước nào trước khi gửi |
+
+--- G. Gửi và xác nhận ---
+G1 Duyệt tóm tắt trước khi gửi | luôn có (quy tắc agent) | |
+G2 Nút gửi | ĐÃ THẤY | "Xác nhận đặt chỗ" | Bấm một lần
+G3 Lỗi form khi gửi | ĐÃ THẤY | chữ đỏ dưới ô, vẫn ở trang cũ | Hỏi lại khách
+G4 Captcha / mã xác minh khi gửi | CHƯA KIỂM CHỨNG | | Chuyển khách
+G5 Bàn vừa hết lúc gửi | CHƯA KIỂM CHỨNG | | Đưa lựa chọn khác
+G6 Trang thành công, mã đặt chỗ, email | CHƯA KIỂM CHỨNG | lời nhắc email: "Xác nhận đặt chỗ sẽ được gửi đến địa chỉ này." | Đọc mã, gửi khách
+G7 Đặt ngay hay chờ nhà hàng duyệt | CHƯA KIỂM CHỨNG | chữ nút là "Xác nhận đặt chỗ" (gợi ý đặt ngay) | Nếu trang báo chờ duyệt thì báo khách chờ email
+G8 Trang treo / mất mạng sau khi bấm | CHƯA KIỂM CHỨNG | | Không bấm lại, nhờ khách kiểm tra email hoặc gọi nhà hàng
+
+--- S. Sau khi đặt ---
+S1 Sửa / huỷ | CHƯA KIỂM CHỨNG | | Hướng dẫn theo email xác nhận hoặc gọi nhà hàng
+
+====================================================================
+PHẦN C. ĐIỀU KIỆN DỪNG
+====================================================================
+Đã ghé đủ 6 trạng thái trước khi gửi. Đã bấm mọi nút trừ "Xác nhận đặt chỗ" với thông tin hợp lệ và nút
+Facebook / Google. Các ô nhập đã thử trống, đúng, sai định dạng, biên. Ba lần thử cuối (bấm "Hiển thị ngày sau",
+xem ô ghi chú, xem mã quốc gia) không lộ trạng thái mới.
+Chưa khám phá được: mọi thứ sau khi bấm gửi (cần người dùng cho phép đặt thật rồi huỷ).

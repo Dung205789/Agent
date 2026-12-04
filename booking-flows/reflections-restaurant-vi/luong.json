@@ -1,0 +1,554 @@
+{
+ "title": "Luồng đặt bàn Reflections Restaurant (Caravelle Saigon) trên TableCheck, giao diện tiếng Việt",
+ "lane_width": 360,
+ "lanes": [
+  {
+   "id": "KH",
+   "name": "Khách hàng"
+  },
+  {
+   "id": "AG",
+   "name": "AI Agent (Browser Use)"
+  },
+  {
+   "id": "WEB",
+   "name": "Website TableCheck"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "S",
+   "lane": "KH",
+   "type": "start"
+  },
+  {
+   "id": "C1",
+   "lane": "KH",
+   "type": "action",
+   "text": "Yêu cầu đặt bàn: ngày, giờ, số người lớn / người già / trẻ em / em bé, tên, họ, email, số di động, mục đích, yêu cầu"
+  },
+  {
+   "id": "A1",
+   "lane": "AG",
+   "type": "action",
+   "text": "Kiểm tra thông tin theo 8 quy tắc (ngày trong 30 ngày, giờ trong ca, tối đa 10 khách, email, số di động...)",
+   "with": "C1"
+  },
+  {
+   "id": "D1",
+   "lane": "AG",
+   "type": "decision",
+   "text": "Thông tin hợp lệ?"
+  },
+  {
+   "id": "C2",
+   "lane": "KH",
+   "type": "action",
+   "text": "Bổ sung hoặc sửa thông tin",
+   "with": "D1"
+  },
+  {
+   "id": "D2",
+   "lane": "AG",
+   "type": "decision",
+   "text": "Đặt online được?"
+  },
+  {
+   "id": "C3",
+   "lane": "KH",
+   "type": "action",
+   "text": "Liên hệ nhà hàng: (028) 3823 4999, culinary@caravellehotel.com",
+   "with": "D2"
+  },
+  {
+   "id": "E1",
+   "lane": "KH",
+   "type": "end"
+  },
+  {
+   "id": "A2",
+   "lane": "AG",
+   "type": "action",
+   "text": "Mở link đặt bàn Reflections (bản tiếng Việt)"
+  },
+  {
+   "id": "DW1",
+   "lane": "WEB",
+   "type": "decision",
+   "text": "Trang mở bình thường?",
+   "with": "A2"
+  },
+  {
+   "id": "A3",
+   "lane": "AG",
+   "type": "action",
+   "text": "Tải lại tối đa 3 lần; vẫn lỗi thì gửi khách link và ảnh màn hình, không giải captcha"
+  },
+  {
+   "id": "C4",
+   "lane": "KH",
+   "type": "action",
+   "text": "Tự đặt trên web hoặc gọi nhà hàng",
+   "with": "A3"
+  },
+  {
+   "id": "E2",
+   "lane": "KH",
+   "type": "end"
+  },
+  {
+   "id": "W1",
+   "lane": "WEB",
+   "type": "action",
+   "text": "Trang lời chào \"Dear Value Guest...\" và nút \"Xác nhận và tiếp tục\""
+  },
+  {
+   "id": "A4",
+   "lane": "AG",
+   "type": "action",
+   "text": "Bấm \"Xác nhận và tiếp tục\"",
+   "with": "W1"
+  },
+  {
+   "id": "W2",
+   "lane": "WEB",
+   "type": "action",
+   "text": "Trang chọn lịch: \"2 Khách\", ngày hôm nay, \"Chọn thời gian\", \"Tìm bàn\""
+  },
+  {
+   "id": "A5",
+   "lane": "AG",
+   "type": "action",
+   "text": "Bấm ô số khách; đưa Người già, Trẻ em, Em bé về 0; chọn Người lớn; chọn lại các nhóm; bấm \"Xác nhận\"",
+   "with": "W2"
+  },
+  {
+   "id": "A6",
+   "lane": "AG",
+   "type": "action",
+   "text": "Bấm ô ngày, chọn ngày trong lịch \"Chọn một ngày\" (sang tháng bằng mũi tên phải)"
+  },
+  {
+   "id": "A7",
+   "lane": "AG",
+   "type": "action",
+   "text": "Bấm \"Chọn thời gian\", chọn giờ ở \"Bữa trưa\" hoặc \"Bữa tối\", bấm \"Tìm bàn\""
+  },
+  {
+   "id": "DW2",
+   "lane": "WEB",
+   "type": "decision",
+   "text": "Còn bàn?",
+   "with": "A7"
+  },
+  {
+   "id": "A8",
+   "lane": "AG",
+   "type": "action",
+   "text": "Đọc \"Các ngày khác có sẵn\", bấm \"Hiển thị ngày sau...\" nếu cần, gửi khách các lựa chọn"
+  },
+  {
+   "id": "C5",
+   "lane": "KH",
+   "type": "action",
+   "text": "Chọn lịch khác hoặc dừng",
+   "with": "A8"
+  },
+  {
+   "id": "DC1",
+   "lane": "KH",
+   "type": "decision",
+   "text": "Đổi lịch?"
+  },
+  {
+   "id": "E3",
+   "lane": "KH",
+   "type": "end"
+  },
+  {
+   "id": "W3",
+   "lane": "WEB",
+   "type": "action",
+   "text": "Trang \"Hoàn tất việc đặt chỗ\", giữ bàn 5 phút: \"Chúng tôi sẽ giữ bảng này trong 04:59 phút\""
+  },
+  {
+   "id": "A9",
+   "lane": "AG",
+   "type": "action",
+   "text": "Đối chiếu ngày, giờ, số khách ở \"Chi tiết Đặt bàn\" với yêu cầu",
+   "with": "W3"
+  },
+  {
+   "id": "D4",
+   "lane": "AG",
+   "type": "decision",
+   "text": "Khớp yêu cầu?"
+  },
+  {
+   "id": "A10",
+   "lane": "AG",
+   "type": "action",
+   "text": "Điền Tên, Họ, Email, Số điện thoại (cờ Việt Nam), chọn Mục đích, ghi Yêu cầu; không tick nhận ưu đãi, không bấm Facebook / Google"
+  },
+  {
+   "id": "A11",
+   "lane": "AG",
+   "type": "action",
+   "text": "Gửi khách bản tóm tắt, chờ trả lời"
+  },
+  {
+   "id": "DC2",
+   "lane": "KH",
+   "type": "decision",
+   "text": "Khách duyệt?",
+   "with": "A11"
+  },
+  {
+   "id": "E4",
+   "lane": "KH",
+   "type": "end"
+  },
+  {
+   "id": "DC3",
+   "lane": "KH",
+   "type": "decision",
+   "text": "Sửa gì?"
+  },
+  {
+   "id": "A12",
+   "lane": "AG",
+   "type": "action",
+   "text": "Bấm \"Chỉnh sửa\", đổi số khách / ngày / giờ trong \"Chỉnh sửa Đặt chỗ\", bấm \"Tìm bàn\""
+  },
+  {
+   "id": "D3",
+   "lane": "AG",
+   "type": "decision",
+   "text": "Còn giờ giữ bàn?"
+  },
+  {
+   "id": "A13",
+   "lane": "AG",
+   "type": "action",
+   "text": "Báo khách bàn có thể đã mất; vẫn gửi vì website còn cho gửi"
+  },
+  {
+   "id": "A14",
+   "lane": "AG",
+   "type": "action",
+   "text": "Bấm \"Xác nhận đặt chỗ\" đúng một lần"
+  },
+  {
+   "id": "DW3",
+   "lane": "WEB",
+   "type": "decision",
+   "text": "Kết quả sau khi bấm?"
+  },
+  {
+   "id": "A15",
+   "lane": "AG",
+   "type": "action",
+   "text": "Đọc lỗi đỏ dưới ô (vd. \"Số điện thoại không hợp lệ\"), hỏi lại khách",
+   "with": "DW3"
+  },
+  {
+   "id": "C6",
+   "lane": "KH",
+   "type": "action",
+   "text": "Đưa thông tin đúng",
+   "with": "DW3"
+  },
+  {
+   "id": "A16",
+   "lane": "AG",
+   "type": "action",
+   "text": "Không bấm lại; gửi khách link, ảnh màn hình, thông tin đã nhập"
+  },
+  {
+   "id": "C7",
+   "lane": "KH",
+   "type": "action",
+   "text": "Tự hoàn tất hoặc gọi nhà hàng kiểm tra",
+   "with": "A16"
+  },
+  {
+   "id": "E5",
+   "lane": "KH",
+   "type": "end"
+  },
+  {
+   "id": "DW4",
+   "lane": "WEB",
+   "type": "decision",
+   "text": "Trang mới báo gì? (*)"
+  },
+  {
+   "id": "W4",
+   "lane": "WEB",
+   "type": "action",
+   "text": "Trang xác nhận đặt chỗ, gửi email xác nhận (*)"
+  },
+  {
+   "id": "A17",
+   "lane": "AG",
+   "type": "action",
+   "text": "Đọc mã đặt chỗ và thông tin trên trang, gửi khách (*)",
+   "with": "W4"
+  },
+  {
+   "id": "C8",
+   "lane": "KH",
+   "type": "action",
+   "text": "Nhận xác nhận, kiểm tra email (cả thư rác)",
+   "with": "A17"
+  },
+  {
+   "id": "E6",
+   "lane": "KH",
+   "type": "end"
+  }
+ ],
+ "edges": [
+  {
+   "from": "S",
+   "to": "C1"
+  },
+  {
+   "from": "C1",
+   "to": "A1"
+  },
+  {
+   "from": "A1",
+   "to": "D1"
+  },
+  {
+   "from": "D1",
+   "to": "C2",
+   "label": "Thiếu hoặc sai"
+  },
+  {
+   "from": "C2",
+   "to": "A1"
+  },
+  {
+   "from": "D1",
+   "to": "D2",
+   "label": "Hợp lệ"
+  },
+  {
+   "from": "D2",
+   "to": "C3",
+   "label": "Cần liên hệ riêng"
+  },
+  {
+   "from": "C3",
+   "to": "E1"
+  },
+  {
+   "from": "D2",
+   "to": "A2",
+   "label": "Đặt qua web"
+  },
+  {
+   "from": "A2",
+   "to": "DW1"
+  },
+  {
+   "from": "DW1",
+   "to": "A3",
+   "label": "Lỗi, captcha"
+  },
+  {
+   "from": "A3",
+   "to": "C4"
+  },
+  {
+   "from": "C4",
+   "to": "E2"
+  },
+  {
+   "from": "DW1",
+   "to": "W1",
+   "label": "Bình thường"
+  },
+  {
+   "from": "W1",
+   "to": "A4"
+  },
+  {
+   "from": "A4",
+   "to": "W2"
+  },
+  {
+   "from": "W2",
+   "to": "A5"
+  },
+  {
+   "from": "A5",
+   "to": "A6"
+  },
+  {
+   "from": "A6",
+   "to": "A7"
+  },
+  {
+   "from": "A7",
+   "to": "DW2"
+  },
+  {
+   "from": "DW2",
+   "to": "A8",
+   "label": "Không có sẵn"
+  },
+  {
+   "from": "A8",
+   "to": "C5"
+  },
+  {
+   "from": "C5",
+   "to": "DC1"
+  },
+  {
+   "from": "DC1",
+   "to": "E3",
+   "label": "Dừng"
+  },
+  {
+   "from": "DC1",
+   "to": "A5",
+   "label": "Chọn lịch khác"
+  },
+  {
+   "from": "DW2",
+   "to": "W3",
+   "label": "Còn bàn"
+  },
+  {
+   "from": "W3",
+   "to": "A9"
+  },
+  {
+   "from": "A9",
+   "to": "D4"
+  },
+  {
+   "from": "D4",
+   "to": "A10",
+   "label": "Khớp"
+  },
+  {
+   "from": "D4",
+   "to": "A12",
+   "label": "Lệch"
+  },
+  {
+   "from": "A10",
+   "to": "A11"
+  },
+  {
+   "from": "A11",
+   "to": "DC2"
+  },
+  {
+   "from": "DC2",
+   "to": "E4",
+   "label": "Huỷ"
+  },
+  {
+   "from": "DC2",
+   "to": "DC3",
+   "label": "Cần sửa"
+  },
+  {
+   "from": "DC3",
+   "to": "A10",
+   "label": "Thông tin cá nhân"
+  },
+  {
+   "from": "DC3",
+   "to": "A12",
+   "label": "Ngày, giờ, số khách"
+  },
+  {
+   "from": "A12",
+   "to": "DW2"
+  },
+  {
+   "from": "DC2",
+   "to": "D3",
+   "label": "Đồng ý"
+  },
+  {
+   "from": "D3",
+   "to": "A13",
+   "label": "Hết giờ"
+  },
+  {
+   "from": "A13",
+   "to": "A14"
+  },
+  {
+   "from": "D3",
+   "to": "A14",
+   "label": "Còn giờ"
+  },
+  {
+   "from": "A14",
+   "to": "DW3"
+  },
+  {
+   "from": "DW3",
+   "to": "A15",
+   "label": "Lỗi đỏ dưới ô"
+  },
+  {
+   "from": "A15",
+   "to": "C6"
+  },
+  {
+   "from": "C6",
+   "to": "A10"
+  },
+  {
+   "from": "DW3",
+   "to": "A16",
+   "label": "Captcha, mã, treo"
+  },
+  {
+   "from": "A16",
+   "to": "C7"
+  },
+  {
+   "from": "C7",
+   "to": "E5"
+  },
+  {
+   "from": "DW4",
+   "to": "A8",
+   "label": "Hết bàn"
+  },
+  {
+   "from": "DW3",
+   "to": "DW4",
+   "label": "Sang trang mới"
+  },
+  {
+   "from": "DW4",
+   "to": "W4",
+   "label": "Đặt thành công"
+  },
+  {
+   "from": "W4",
+   "to": "A17"
+  },
+  {
+   "from": "A17",
+   "to": "C8"
+  },
+  {
+   "from": "C8",
+   "to": "E6"
+  }
+ ],
+ "note": "(*) CHƯA KIỂM CHỨNG: không gửi đặt bàn thật khi khám phá. Dò ngày 04/12/2026 trên giao diện tiếng Việt."
+}
